@@ -9,3 +9,5 @@ results/raw/
 steer_result/**/_runtime_split/
 # Root .gitignore ignores logs/; keep only the curated logs under results/.
 !results/logs/
+# Drive reference downloads (data, notebooks); provenance in reference/SOURCES.md, kept local only.
+reference/
