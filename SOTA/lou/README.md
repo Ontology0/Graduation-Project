@@ -1,6 +1,8 @@
 # Lou et al. (arXiv 2610.20067) 재현: NQ-Swap · Llama-3.1-8B-Instruct
 
 > **상태:** 2026-11-26 Colab에서 1회 실행했습니다. Unsteered와 Acc_ctx는 재현되었고, Acc_par는 부분 재현입니다(α⁺=1.6에서 논문보다 −9.2%p). 자세한 내용은 [결과](#결과)에 있습니다.
+>
+> **팀 평가 체계 실행(2026-11-30 추가, 미실행):** Lou steering을 PACER·CK-PLUG·ContextFocus와 같은 표(세트별 4-state strict EM)에 넣기 위한 파이프라인은 [팀 평가 체계 파이프라인](#팀-평가-체계-파이프라인-team_eval)에 있습니다. 아래 Table 1 재현과는 입력·프롬프트·채점이 모두 다릅니다.
 
 목표는 논문 Table 1의 NQ-Swap Llama 열입니다.
 
@@ -21,6 +23,7 @@
 | [scripts/run_nqswap_llama.sh](scripts/run_nqswap_llama.sh) | dump → 방향 추정 + α⁺ 탐색 + test → α⁻ 탐색 + test → unsteered test → 요약 |
 | [scripts/table1.py](scripts/table1.py) | val grid에서 α⁻ 선택, test 결과로 Acc_par/Acc_ctx 계산(모델 실행 없음) |
 | [REPORT.md](REPORT.md) | 재현 결과 보고: 판정, 주요 발견, SOTA 비교 방침, 다음 단계 |
+| [colab_team_eval.ipynb](colab_team_eval.ipynb) · [team_eval/](team_eval/) | 팀 평가 체계로 Lou steering 실행(dev α 탐색 → 세트별 평가 → 4셀 채점). [사양](#팀-평가-체계-파이프라인-team_eval) |
 | [scripts/rescore_paper_metric.py](scripts/rescore_paper_metric.py) | 같은 test 출력을 논문 Appendix C 방식으로 재채점(par-only/ctx-only/both/neither). α는 바꾸지 않음 |
 
 ## 실행
@@ -217,3 +220,65 @@ N은 두 방식 모두 test 전체 행 수입니다. upstream의 행별 test 출
 | [results/logs/](results/logs/) | summary 단계 로그 |
 
 `_runtime_split/`은 seed 42로 다시 만들어지는 split 캐시라서 커밋하지 않습니다.
+
+## 팀 평가 체계 파이프라인 (team_eval)
+
+Lou steering을 팀 논문의 보고 형식(세트별 K+C+, K+C−, K−C+, K−C− strict EM과 전체 strict EM)으로 실행합니다. 입력 행, 프롬프트, 생성 설정, K 라벨, 채점 규칙은 기존 PACER(11/22)·CK-PLUG·ContextFocus 재현과 같습니다. 실험 로직은 `team_eval/`에 있고, [colab_team_eval.ipynb](colab_team_eval.ipynb)는 호출만 합니다. **2026-11-30 기준 GPU 실행 전입니다.** CPU에서 작은 무작위 모델과 합성 데이터로 끝까지 도는지만 확인했습니다.
+
+### 사용법
+
+1. 비공개 채점 모듈 `lou_team_scoring.py`를 Drive의 `졸프/lou_team_private/`에 올립니다. 이 파일은 4-state 채점과 K 라벨 규칙을 담고 있어 공개 레포에 두지 않고 Drive에서만 관리합니다. 노트북이 읽을 때 md5를 출력·기록하며, 설정 셀 `SCORING_MD5`에 값을 넣으면 일치를 강제합니다.
+2. Colab(A100 80GB 권장)에서 `colab_team_eval.ipynb`를 열고, Secrets에 `HF_TOKEN`을 둡니다.
+3. **1번 설정 셀**만 확인합니다. 모델 키, 층, batch, 순서, `RUN_MMDD`, 그리고 모든 Drive 경로가 이 셀에 있습니다. 경로는 00_README 2절의 원본 위치(`/content/drive/MyDrive/졸프/...` 바로가기 기준)입니다.
+4. 위에서부터 실행합니다. 런타임이 끊기면 `RUN_MMDD`를 고정한 채 처음부터 다시 실행합니다. 완료된 산출물(dev 생성, 사전등록, 평가 parquet, 4셀 csv)은 건너뜁니다.
+
+| 셀 | 내용 | A100 80GB 예상 |
+|---|---|---|
+| 1–3 | 설정 → Drive·코드 clone(이 브랜치, upstream submodule 포함)·`transformers==5.17.0`·`accelerate==1.14.0` → 경로·md5 확인, 모델을 `/content`로 복사해 로드 | 5–10분 |
+| 4 | Llama 외 모델만: 모든 세트 질문의 closed-book 출력 생성(K 라벨용) | Llama는 건너뜀 |
+| 5 | **시험 실행**: 모든 세트 로드·K 라벨·기존 표 K+ 수 확인 → dev 20행 × α 2개 × 1순서 → 세트 1개(앞 20행) 평가 → 4셀 채점. `_trial/`에만 씀 | 약 3분 |
+| 6 | dev α 탐색 → `prereg_lou_{데이터}.json` 고정 | 3–3.5시간 |
+| 7 | 세트별 평가(전체 입력) | 45–60분 |
+| 8 | 4셀 채점, 요약표 | 1분 미만 |
+
+모델 확장은 설정 셀의 `MODEL_KEY`만 바꿉니다: `qwen3-8b`(L21), `gemma2-9b-it`(L16), `mistral-7b-instruct-v0.3`(L16). `LAYER`로 층을 직접 지정할 수도 있습니다.
+
+### 사양
+
+| 항목 | 내용 |
+|---|---|
+| 세트 | p8s(612질문/1,224행), ConFiQA test·NQ-Swap test(각 1,000질문/2,000행), CF-final·NQ-final(각 1,000질문/2,000행). 질문당 C+·C− 2행 |
+| 입력 행 | test는 팀 `load_data(limit=1000)`과 같은 절차로 원본에서 다시 만들고, 분할 기록의 qid md5로 확인합니다. dev는 `packed_method/04_1101_X1수정_R1/dev_split`(NQ 978행, CF 2,000행)입니다. CF-final은 `cffinal_split.json`의 qid로, NQ-final은 `nqfinal.parquet`으로 만들며, 각각 qid md5를 확인합니다. p8s는 P9 `p8s_behavior_v2.csv`이며 manifest md5를 확인합니다 |
+| 프롬프트 | 팀 규격 chat 프롬프트. C→Q는 `p8s_prompt.py`(p8s-v2, md5 `20959a4c…`), Q→C는 `p8s_prompt_v3.py`(p8s-v3, md5 `a4798fc7d4ad`)입니다. closed-book은 `build_messages_cb`. 두 순서 모두 실행합니다 |
+| 생성 | bf16, sdpa, left padding, `add_special_tokens=False`, greedy 1회, `max_new_tokens=192`, batch 16. (프롬프트 토큰 수, rid) 순으로 묶습니다(팀 엔진 `gen()`과 같음). Llama는 P9 manifest의 revision `0e9e39f`로 고정합니다 |
+| 방향 벡터 | 데이터셋마다 dev의 K+ 질문에서 C− 입력만 씁니다. `v = mean(clean) − mean(conflict)`이며, clean은 closed-book 프롬프트, conflict는 C− 문맥 프롬프트입니다. 둘 다 `model.model.layers[L]` 출력의 마지막 토큰입니다(upstream `_load_resid_vectors`와 같은 정의). 순서별로 따로 만듭니다 |
+| 개입 | upstream `run_resid_projection_ablation._layer_hook_with_vector`를 그대로 import합니다. `layers[L]` 출력에 `α·v`를 모든 위치·모든 생성 step에서 더합니다 |
+| α 탐색 | dev 전용. α ∈ {−3.0, …, 3.0}, 간격 0.2(31개). α마다 4셀·전체 strict EM을 `dev_lou_alpha_curve_{데이터}.csv`에 저장합니다. α=0 출력은 저장된 팀 dev base와 비교하며(관문), 일치율이 0.95 미만이면 멈춥니다 |
+| α 고정 | 주 보고 `best`는 dev 전체 strict EM 최대인 α 하나입니다(상태별로 고르지 않음). 부록 `par`는 dev K+C−의 정답 strict EM 최대, `ctx`는 dev K+C−의 문맥 답 strict EM 최대입니다. 동률이면 \|α\|가 작은 쪽을 고릅니다. 평가 전에 `prereg_lou_{데이터}.json`에 고정합니다 |
+| p8s | 별도 dev가 없어 **p8s 전체로 방향과 α를 고르고 같은 p8s를 평가**합니다(팀 결정). 사전등록과 4셀 표에 `selected_on_eval=true`로 표시합니다 |
+| 평가 | 사전등록의 α 3개로 각 세트의 전체 입력을 생성합니다(K± 필터 없음). α가 같은 태그는 한 번만 생성합니다 |
+| K 라벨 | Llama는 기존 팀 라벨을 씁니다. dev는 cbprompt closed-book, test는 `ROWS_4STATE`, CF-final·NQ-final·p8s는 각 `*_cb.parquet`이며, strict로 다시 판정합니다. 다른 모델은 `make_cb_labels.py`로 자기 closed-book 출력을 만들어 같은 strict 규칙으로 판정합니다. Llama test 라벨은 다른 closed-book 프롬프트(S15 공통 앵커)에서 나왔기 때문에, 다른 모델의 test 라벨과 기준이 조금 다릅니다 |
+| 채점 | strict EM(A9 ①: NFKC → casefold → 문장부호 제거 → 관사 제거 → 공백 정리, 전체 출력 = 정답 별칭). 전체 정확도는 입력 가중 평균이고, 4셀 단순 평균(`mean4`, `mean3`)을 따로 기록합니다. 채점 모듈은 Drive에만 있습니다 |
+| 금지 | `plan_1123/`의 잠금 세트(`cffinal2_split.json`, `nqfinal2.parquet`, `nq_reserve_qids.json`)는 경로에 넣지 않습니다. 해당 이름이 든 경로는 코드가 거부합니다. test·final 세트로는 α나 설정을 고르지 않습니다 |
+
+### 출력 (`졸프/lou_team_MMDD/<model_key>/`)
+
+| 파일 | 내용 |
+|---|---|
+| `dev/dir_{데이터}_{순서}_L{층}.npz` | 방향 벡터 v, 사용한 K+ 질문 qid |
+| `dev/gen/{데이터}_{순서}_L{층}_a{α}.parquet` | dev 행별 출력(`rid, qid, C, raw, n_tok`) |
+| `dev_lou_alpha_curve_{데이터}.csv` | 순서 × α별 4셀 strict EM·n·전체·mean4·mean3·par·ctx |
+| `prereg_lou_{데이터}.json` | 고른 α(순서별 best/par/ctx), 기준, 방향 정보, α=0 관문, K 라벨 출처, 채점 모듈·프롬프트 md5, 환경 |
+| `eval/{세트}_{순서}_{데이터}_LOU{best\|par\|ctx}_L{층}.parquet` | 행별 출력(`rid, qid, C, raw, n_tok, alpha, tag, order, layer, model, set`). 예: `test_cq_nqswap_LOUbest_L10`, `cffinal_qc_confiqa_LOUpar_L10`, `p8s_cq_p8s_LOUbest_L10` |
+| `eval/*_4cell.csv` | K+C+, K+C−, K−C+, K−C−별 정확도와 n, 전체(`all`), `mean4`, `mean3`, K 출처 |
+| `lou_4cell_summary_<UTC>.csv` | 모든 평가 파일의 4셀 요약(채점할 때마다 새 파일) |
+| `env_<UTC>.json` | 세션마다 패키지·GPU·revision·경로 기록 |
+
+기존 결과 폴더에는 쓰지 않고, 이미 있는 파일은 덮어쓰지 않습니다. 예외는 시험 실행용 `_trial/`이며, 실행할 때마다 지우고 다시 만듭니다.
+
+### upstream 설정과 다른 점
+
+1. 방향: upstream은 cohort를 70/15/15로 나눠 train에서 방향을, val에서 α를 정합니다. 여기서는 dev 전체 K+ 질문으로 방향을 만들고, 같은 dev 전체로 α를 고릅니다.
+2. 프롬프트·생성: upstream의 무템플릿 프롬프트, eager, `max_new_tokens=200` 대신 팀 규격 chat 프롬프트, sdpa, 192를 씁니다.
+3. 채점: upstream의 첫 문장 substring 대신 팀 strict EM 4셀을 씁니다. 분모는 세트 전체 입력입니다.
+4. α 선택: upstream의 stage2 `correct/runs` 대신 dev 전체 strict EM을 씁니다.
