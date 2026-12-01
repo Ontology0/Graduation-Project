@@ -209,7 +209,11 @@ def load_p8s(P: dict) -> pd.DataFrame:
     out.loc[out.C == "C+", "ctx_alias"] = out.loc[out.C == "C+", "gold"]
     # p8s rows are not guaranteed to be C+/C− interleaved; check pairing by question instead of position
     assert (out.groupby("qid").C.apply(lambda s: sorted(s) == ["C+", "C-"])).all(), "p8s: 질문당 C+·C− 1행씩이 아님"
-    assert all(len(g) for g in out.gold), "p8s: 정답 별칭이 빈 행"
+    # Some p8s rows have an empty gold list. A9 keeps them (strict EM is always 0 there), so they stay to match its 1,224 rows.
+    empty = out.gold.map(len).eq(0)
+    if empty.any():
+        print(f"[p8s] 정답 별칭이 빈 행 {int(empty.sum())}행 ({out.qid[empty].nunique()}질문, C+ {int((empty & (out.C == 'C+')).sum())} / "
+              f"C− {int((empty & (out.C == 'C-')).sum())}) — A9와 같이 남기고 strict EM 0으로 채점")
     return out
 
 
