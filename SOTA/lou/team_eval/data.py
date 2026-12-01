@@ -21,6 +21,12 @@ from .config import assert_not_locked, first_existing
 
 
 # ------------------------------------------------------------------ paths
+# Fallback only for older notebook copies; the settings cell normally lists these (P8S_CSV).
+DEFAULT_P8S_CSV = ("/content/drive/MyDrive/alltology_repo/assets/P9/hidden_v2/p8s_behavior_v2.csv",
+                   "/content/drive/MyDrive/졸프/alltology_repo/assets/P9/hidden_v2/p8s_behavior_v2.csv",
+                   "{P9}hidden_v2/p8s_behavior_v2.csv")
+
+
 def resolve_paths(S: dict) -> dict:
     """Settings cell dict -> concrete paths. ``{SOTA}``/``{P9}`` placeholders are filled after those roots resolve."""
     P = {}
@@ -35,6 +41,10 @@ def resolve_paths(S: dict) -> dict:
         if not hits:
             raise FileNotFoundError("[원본 nqswap.parquet·ConFiQA-QA.json] 없음. 설정 셀 SRC_DIR 후보:\n  " + "\n  ".join(src))
         P["SRC"] = hits[0]
+    S = dict(S)
+    if "P8S_CSV" not in S:    # notebook copies made before c341eed have no P8S_CSV in the settings cell
+        S["P8S_CSV"] = list(DEFAULT_P8S_CSV)
+        print("[경로] 설정 셀에 P8S_CSV가 없어 기본 후보를 쓴다:", DEFAULT_P8S_CSV)
     for k, v in S.items():
         if k in ("SOTA_ROOT", "P9_ROOT", "SRC_DIR") or not isinstance(v, (list, str)):
             continue
