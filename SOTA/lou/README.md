@@ -248,7 +248,7 @@ Lou steering을 팀 논문의 보고 형식(세트별 K+C+, K+C−, K−C+, K−
 | 항목 | 내용 |
 |---|---|
 | 세트 | p8s(612질문/1,224행), ConFiQA test·NQ-Swap test(각 1,000질문/2,000행), CF-final·NQ-final(각 1,000질문/2,000행). 질문당 C+·C− 2행 |
-| 입력 행 | test는 팀 `load_data(limit=1000)`과 같은 절차로 원본에서 다시 만들고, 분할 기록의 qid md5로 확인합니다. dev는 `packed_method/04_1101_X1수정_R1/dev_split`(NQ 978행, CF 2,000행)입니다. CF-final은 `cffinal_split.json`의 qid로, NQ-final은 `nqfinal.parquet`으로 만들며, 각각 qid md5를 확인합니다. p8s는 P9 `p8s_behavior_v2.csv`이며 manifest md5를 확인합니다 |
+| 입력 행 | test는 팀 `load_data(limit=1000)`과 같은 절차로 원본에서 다시 만들고, 분할 기록의 qid md5로 확인합니다. dev는 `packed_method/04_1101_X1수정_R1/dev_split`(NQ 978행, CF 2,000행)입니다. CF-final은 `cffinal_split.json`의 qid로, NQ-final은 `nqfinal.parquet`으로 만들며, 각각 qid md5를 확인합니다. p8s는 `p8s_behavior_v2.csv`입니다. 원본 P9 `hidden_v2/`에는 이 파일이 없어 `alltology_repo/assets/P9/hidden_v2/` 사본을 쓰며, P9 manifest의 md5와 같은 파일만 받습니다 |
 | 프롬프트 | 팀 규격 chat 프롬프트. C→Q는 `p8s_prompt.py`(p8s-v2, md5 `20959a4c…`), Q→C는 `p8s_prompt_v3.py`(p8s-v3, md5 `a4798fc7d4ad`)입니다. closed-book은 `build_messages_cb`. 두 순서 모두 실행합니다 |
 | 생성 | bf16, sdpa, left padding, `add_special_tokens=False`, greedy 1회, `max_new_tokens=192`, batch 16. (프롬프트 토큰 수, rid) 순으로 묶습니다(팀 엔진 `gen()`과 같음). Llama는 P9 manifest의 revision `0e9e39f`로 고정합니다 |
 | 방향 벡터 | 데이터셋마다 dev의 K+ 질문에서 C− 입력만 씁니다. `v = mean(clean) − mean(conflict)`이며, clean은 closed-book 프롬프트, conflict는 C− 문맥 프롬프트입니다. 둘 다 `model.model.layers[L]` 출력의 마지막 토큰입니다(upstream `_load_resid_vectors`와 같은 정의). 순서별로 따로 만듭니다 |

@@ -41,12 +41,17 @@ def resolve_paths(S: dict) -> dict:
         cands = [fill(c) for c in (v if isinstance(v, list) else [v])]
         if k.endswith("_DIR"):
             P[k] = first_existing(cands, k, kind="dir")
+        elif k == "P8S_CSV":            # several copies exist; load_p8s keeps the one whose md5 matches the P9 manifest
+            P[k] = [assert_not_locked(c) for c in cands if os.path.isfile(c)]
+            if not P[k]:
+                raise FileNotFoundError("[P8S_CSV] 없음. 설정 셀의 후보를 확인하라:\n  " + "\n  ".join(cands))
         elif k in ("OUT_ROOT", "MODEL_DRIVE_ROOT"):
             P[k] = assert_not_locked(cands[0])
         else:
             P[k] = first_existing(cands, k)
     for v in P.values():
-        assert_not_locked(v)
+        for x in (v if isinstance(v, list) else [v]):
+            assert_not_locked(x)
     return P
 
 
@@ -174,10 +179,16 @@ def load_nqfinal(P: dict) -> pd.DataFrame:
 
 
 def load_p8s(P: dict) -> pd.DataFrame:
-    """P9 hidden_v2/p8s_behavior_v2.csv (md5 against steer_v3/env/manifest_cell1.json), qid = p8s_{question index} (A9)."""
-    f = P["P9"] + "hidden_v2/p8s_behavior_v2.csv"
+    """p8s_behavior_v2.csv whose md5 equals the P9 steer_v3/env/manifest_cell1.json record (A9 procedure).
+
+    The original P9/hidden_v2 no longer holds the CSV, so the settings cell lists candidate copies (P8S_CSV)
+    and the first one with the manifest md5 is used. qid = p8s_{question index} (A9).
+    """
     want = json.load(open(P["P9"] + "steer_v3/env/manifest_cell1.json"))["hash"]["hidden_v2/p8s_behavior_v2.csv"]
-    assert hashlib.md5(open(f, "rb").read()).hexdigest() == want, "p8s_behavior_v2.csv md5가 manifest와 다름"
+    seen = {c: hashlib.md5(open(c, "rb").read()).hexdigest() for c in P["P8S_CSV"]}
+    f = next((c for c, h in seen.items() if h == want), None)
+    assert f, "md5가 manifest와 같은 p8s_behavior_v2.csv가 없다:\n  " + "\n  ".join(f"{c} ({h[:12]})" for c, h in seen.items()) + f"\n  manifest {want[:12]}"
+    P["P8S_CSV_USED"] = f
     r8 = pd.read_csv(f)
     gcol = "gold" if "gold" in r8.columns else "gold_list"
     qi, _ = pd.factorize(r8.question)
