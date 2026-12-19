@@ -10,7 +10,7 @@ Element kinds
 
 Inline markup inside text bodies
   {style:text}   style = colour name and/or flags joined with '.', e.g. {lime.b:0.6123}, {b:굵게}, {muted.s15:작게}
-                  flags: b (bold), i (italic), sNN (font size in pt), u (underline)
+                  flags: b (bold), i (italic), sNN (font size in pt), u (underline), sub / sup (아래·위 첨자)
   \n             new line (each line becomes a paragraph in PowerPoint)
 """
 from __future__ import annotations
@@ -35,8 +35,8 @@ PALETTE = {
     "panel": "#10171e",
     "card": "#0c1218",
     "white": "#f2f5f5",
-    "muted": "#a9b7c2",
-    "dim": "#6b7a86",
+    "muted": "#d4dde4",
+    "dim": "#aab7c1",
     "line": "#4b5c68",
     "cardline": "#42525e",
     "lime": "#cdff5f",
@@ -131,6 +131,8 @@ def parse_runs(line_text: str, base: dict) -> list[tuple[str, dict]]:
                 style["italic"] = True
             elif token == "u":
                 style["underline"] = True
+            elif token in ("sub", "sup"):
+                style["script"] = token
             elif token.startswith("s") and token[1:].replace("p", ".").replace(".", "", 1).isdigit():
                 style["size"] = float(token[1:].replace("p", "."))
             else:
@@ -207,6 +209,9 @@ def html_element(el: El, out: list[str]):
                     css.append("font-style:italic")
                 if st.get("underline"):
                     css.append("text-decoration:underline")
+                if st.get("script"):
+                    css[1] = f"font-size:{st['size'] * 0.68:.1f}pt"
+                    css.append("vertical-align:" + ("-0.25em" if st["script"] == "sub" else "0.55em"))
                 spans.append(f'<span style="{";".join(css)}">{html.escape(chunk)}</span>')
             lines_html.append(f'<p>{"".join(spans) or "&nbsp;"}</p>')
         justify = {"t": "flex-start", "m": "center", "b": "flex-end"}[p["valign"]]
@@ -295,6 +300,8 @@ def _set_font(run, style):
     font.color.rgb = _rgb(style["color"])
     font.name = FONT
     rpr = run._r.get_or_add_rPr()
+    if style.get("script"):
+        rpr.set("baseline", "-25000" if style["script"] == "sub" else "30000")
     for tag in ("a:ea", "a:cs"):
         existing = rpr.find(qn(tag))
         if existing is None:
