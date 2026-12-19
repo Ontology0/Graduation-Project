@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E18B 실험 설계 — Multi-layer Question-K / Fixed-C</title>
+<style>
+:root{--ink:#142335;--muted:#53657a;--line:#dce5ed;--accent:#006b68;--light:#eff8f6}*{box-sizing:border-box}body{margin:0;background:#edf1f5;color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans KR",sans-serif}main{max-width:1120px;margin:36px auto;background:white;padding:56px 62px;border-radius:12px}h1{font-size:34px;line-height:1.3;margin:10px 0 22px}h2{font-size:24px;margin:42px 0 14px;border-top:1px solid var(--line);padding-top:22px}h3{font-size:18px;margin-top:24px}.eyebrow{color:var(--accent);font-weight:750;letter-spacing:.04em}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:20px}.callout{background:var(--light);border-left:4px solid var(--accent);padding:18px 24px;margin:22px 0}.warn{background:#fff5e5;border-left-color:#ba761a}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0}th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}th{background:#f1f5f8;font-weight:700}td.num{text-align:right;font-variant-numeric:tabular-nums}a{color:#006f80;text-decoration-thickness:1px}code{background:#eff3f6;padding:2px 5px;border-radius:4px;font-size:.9em}pre{padding:20px;background:#142335;color:#e8f5f5;overflow:auto;font:13px/1.65 monospace;border-radius:8px}li{margin:8px 0}.formula{padding:15px 22px;background:#f5f7fa;font-family:ui-monospace,monospace;overflow:auto}.pill{display:inline-block;font-size:13px;border:1px solid #96b6b3;border-radius:20px;padding:3px 12px;margin:4px}.small{font-size:14px}footer{border-top:1px solid var(--line);padding-top:22px;margin-top:40px}.scroll{overflow-x:auto}@media(max-width:700px){main{margin:0;padding:28px 20px;border-radius:0}h1{font-size:27px}table{min-width:670px}}@media print{body{background:white}main{max-width:none;margin:0;padding:12mm;border-radius:0}h2{break-after:avoid}tr{break-inside:avoid}pre{white-space:pre-wrap}.scroll{overflow:visible}a{color:inherit}}
+</style></head><body><main>
+<div class="eyebrow">E18B · 실험 전 설계 v1 · 2026-10-05 KST</div>
+<h1>질문 위치의 다층 K 표현은<br>L13 단일층을 보완하는가?</h1>
+<p class="lead">Multi-layer Question-K + Fixed L13 Context-C</p>
+<p class="meta">상태: 논문 검토와 실험 구성 완료. 새 특징 수집·학습·평가는 아직 실행하지 않음. 이 파일은 실행 결과나 구현 완료 노트북이 아닌, 구현 가능한 사전 설계서다.</p>
+<div class="callout"><strong>추천:</strong> Early-K를 고집하지 않는다. 원래 Q-first 입력 한 번의 중립 prefill에서 질문 끝 위치의 여러 깊이를 읽고, K 표현은 벡터로 유지한다. C 판독과 기존 4-state 정의를 고정하여 K 쪽 변경 효과를 분리한다.</div>
+<span class="pill">원래 K×C 4-state 유지</span><span class="pill">한 입력 · 한 prefill</span><span class="pill">문맥 이전 질문 위치</span><span class="pill">test 라벨·gold 입력 금지</span>
+
+<h2>1. E18A가 보여준 문제</h2>
+<div class="scroll"><table><thead><tr><th>방법</th><th>OOF Macro-F1</th><th>K AUROC</th><th>C AUROC</th><th>K 예측이 문맥 쌍에서 뒤집힌 질문</th></tr></thead><tbody>
+<tr><td>M0 L13 joint4</td><td class="num">0.622954</td><td class="num">0.839541</td><td class="num">0.924746</td><td class="num">85 / 612</td></tr>
+<tr><td>M1 L13-last K / L13-last C</td><td class="num">0.634245</td><td class="num">0.843887</td><td class="num">0.926366</td><td class="num">51 / 612</td></tr>
+<tr><td>M2 L7-last K / L13-last C</td><td class="num">0.555453</td><td class="num">0.724983</td><td class="num">0.926366</td><td class="num">45 / 612</td></tr>
+<tr><td>M3 L13-question K / L13-last C</td><td class="num">0.641023</td><td class="num">0.840088</td><td class="num">0.926366</td><td class="num">4 / 612</td></tr>
+<tr><td>M4 L7-question K / L13-last C</td><td class="num">0.613642</td><td class="num">0.807185</td><td class="num">0.926366</td><td class="num">4 / 612</td></tr>
+</tbody></table></div>
+<p>출처: E18A <code>summary.csv</code>, <code>paired_comparisons.csv</code>, <code>oof_predictions.csv</code>. 뒤집힘 수는 각 행의 <code>p(K+)=p0+p1</code>을 0.5로 판정하여 동일 질문의 두 문맥 사이에서 비교한 추가 사후 분석이다. 실험의 사전 등록 지표였다는 뜻은 아니다.</p>
+<ul><li><strong>K 쪽 정보 손실:</strong> M2−M1 = −7.879pp, 95% CI [−11.150, −4.413]. C 판독은 동일하고 K AUROC가 크게 낮아졌다.</li><li><strong>질문 위치는 안정성 후보:</strong> M3−M1 = +0.678pp, CI [−2.361, +3.729]. 뒤집힘은 줄었지만 F1 우위는 아직 확정되지 않았다.</li><li><strong>전체 early-layer 가설을 부정한 것은 아님:</strong> 실패한 것은 현재 모델·프롬프트·층 L7·판독 설정이다. 중간/후반층 또는 여러 층의 상보성을 별도로 시험한다.</li><li><strong>재현 한계:</strong> E14 저장 baseline 0.621456, 이번 M0 0.622954, 예측 일치 1,222/1,224. L13 특징은 최대 차이 0. 운영 환경을 고정하고 새 비교에는 같은 run의 대조군을 사용한다.</li></ul>
+
+<h2>2. 원문 메소드 10개 검토</h2>
+<p>아래는 원 논문의 방법과 이번 적용 판단을 분리한 표다. 어떤 논문도 p8s의 K=closed-book correctness, C=문맥 정오 4-state를 그대로 해결했다고 주장하지 않는다. 논문상의 truth, source selection, conflict를 K/C와 동일시하지 않는다.</p>
+<div class="scroll"><table><thead><tr><th>논문 / 확인 위치</th><th>실제 메소드</th><th>E18B에 반영 / 보류</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/html/2310.06824v2">[1] Marks &amp; Tegmark, The Geometry of Truth</a><br>2023 preprint / COLM 2024 · §4–5</td><td>참/거짓 평균 차이의 mass-mean 방향, 데이터 간 probe 전이, token×layer patching 및 방향 개입.</td><td>읽을 수 있는 정보와 실제 인과 개입 효과를 분리한다. 평균 차이 방향도 상태 분류에 쓰면 probe이며, 우리의 K/C 방향이라는 보장은 없다.</td></tr>
+<tr><td><a href="https://arxiv.org/html/2407.12831v1">[2] Bürger et al., Truth is Universal: Robust Detection of Lies in LLMs</a><br>2024 preprint · §3–4</td><td>truth와 문장 polarity의 상호작용을 포함한 OLS로 일반 truth 방향과 polarity-sensitive 방향을 분리.</td><td>처음부터 1개 스칼라에 표현을 압축하지 않는 동기. 논문의 2차원 truth를 K/C 두 축으로 바꿔 부르지는 않는다. 우리 PCA16×5는 별도 제안이다.</td></tr>
+<tr><td><a href="https://arxiv.org/html/2410.02707v2">[3] Orgad et al., LLMs Know More Than They Show</a><br>2024 preprint / ICLR 2025 · §3.3, §4, A.2</td><td>생성 답의 exact-answer token을 찾아 층·토큰별 선형 probe를 비교. 과제 간 전이도 시험.</td><td>층과 위치를 구분하고 외부 검증을 둔다. 생성 후 exact-answer 특징은 prefill 특징과 정보량이 다르므로 본 실험에는 넣지 않는다.</td></tr>
+<tr><td><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/d066d21c619d0a78c5b557fa3291a8f4-Paper-Conference.pdf">[4] Belrose et al., LEACE</a><br>NeurIPS 2023 · §3–4</td><td>개념과 표현의 cross-covariance를 제거하는 affine map을 닫힌 형태로 계산하고 표현 변화량을 최소화.</td><td>K/C 얽힘의 후속 선형 제거 진단으로 보류. fit에서만 eraser를 계산하며, 선형 신호 제거를 지식의 완전 제거라고 해석하지 않는다.</td></tr>
+<tr><td><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/81b8390039b7302c909cb769f8b6cd93-Paper-Conference.pdf">[5] Li et al., Inference-Time Intervention</a><br>NeurIPS 2023 · §3.2–3.3</td><td>오프라인 probe로 head를 고르고 방향을 찾는다. 생성 때는 선택 head에 고정된 shift를 적용.</td><td>발견용 probe와 런타임 개입을 분리하는 근거. 원 방법의 질문+답변 위치와 E18B 질문 위치는 다르므로 즉시 재현으로 부르지 않는다.</td></tr>
+<tr><td><a href="https://aclanthology.org/2024.acl-long.828.pdf">[6] Rimsky et al., Steering Llama 2 via Contrastive Activation Addition</a><br>ACL 2024 · §3, §10</td><td>반대 행동의 답 선택지 토큰 activation 차이를 평균하고, 생성 시 residual에 고정 벡터를 더한다.</td><td>후속 steering의 ±방향 및 같은 norm의 random 방향 대조군에 반영. gold/A-B completion을 현재 추론 입력에 추가하지 않는다.</td></tr>
+<tr><td><a href="https://arxiv.org/pdf/2409.05907">[7] Lee et al., Programming Refusal with Conditional Activation Steering</a><br>CAST · ICLR 2025 · §3–4</td><td>condition vector와 behavior vector를 분리하고, prompt activation의 기하 점수와 threshold로 개입 여부를 결정.</td><td>판독과 actuator 분리 원칙을 유지. threshold gate가 있으므로 완전 무분류/무probe의 증거로 삼지 않는다. 이번 실험에서 도입하지 않는다.</td></tr>
+<tr><td><a href="https://aclanthology.org/2025.naacl-long.264.pdf">[8] Zhao et al., Steering Knowledge Selection Behaviours in LLMs via SAE-Based Representation Engineering</a><br>SPARE · NAACL 2025 · §3–4</td><td>SAE feature와 context/memory 선택의 mutual information으로 feature를 고르고, 제한된 제거·추가량을 원 hidden state에 더한다.</td><td>여러 feature를 보존하고 source-use와 correctness를 구분한다. 정확한 Llama-3.1 체크포인트용 SAE의 호환성을 확인하기 전 개입은 보류한다.</td></tr>
+<tr><td><a href="https://aclanthology.org/2024.naacl-short.69/">[9] Shi et al., Trusting Your Evidence</a><br>CAD · NAACL 2024 · §2</td><td>문맥 포함·제외 logits를 (1+α)logits_context−αlogits_no-context로 결합하여 디코딩.</td><td>두 분기가 필요하고 문맥 충실성이 목표이므로 이번 단일 입력 진단에는 제외. C−에서 문맥을 더 믿게 만드는 것이 정답률 개선은 아니다.</td></tr>
+<tr><td><a href="https://arxiv.org/html/2212.03827v2">[10] Burns et al., Discovering Latent Knowledge in Language Models Without Supervision</a><br>CCS · ICLR 2023 · §2</td><td>yes/no 대조 표현에 consistency와 confidence loss로 sigmoid probe를 학습.</td><td>비지도도 학습 probe이며 대조 입력이 필요해 이번 주 실험에서 제외. C+/C−는 논리적 부정 쌍이 아니다. test로 부호를 선택하면 안 된다.</td></tr>
+</tbody></table></div>
+<p class="note">논문을 나열한 뒤 전부 섞는 대신, [2][3][8]에서 표현 차원·위치·깊이를 구별할 필요성을 취하고, [1][4][5][6][7]의 인과·개입 절차는 다음 단계로 분리했다. 위 요약은 원문의 우리 실험 관련 방법만 설명하며 논문들의 성능 수치를 직접 전용하지 않는다.</p>
+
+<h2>3. 바꿀 가설과 고정할 요소</h2>
+<div class="callout"><strong>주 가설 H1:</strong> 문맥을 보기 전 질문 끝 표현의 여러 깊이는 K에 관해 상보적 정보를 갖고, 동일한 K 입력 차원에서 L13 한 층보다 4-state 판독을 개선한다.<br><strong>경쟁 가설:</strong> L13이면 충분하거나, 612개 질문에서 다층 표현이 잡음·과적합만 증가시킨다.</div>
+<p><strong>고정:</strong> Llama-3.1-8B-Instruct revision <code>0e9e39f249a16976918f6564b8830bc894c89659</code>, E14 Q-first system/user template, BF16, A100, batch 4, zero-based decoder block output, 질문 쌍 분할, <code>kside_corr</code>, 기존 C 라벨, neutral prefill, 최대 4096토큰, truncation 금지. sklearn 1.6.1, transformers 4.57.1. torch/CUDA/NumPy 등 실제 환경도 manifest에 고정한다.</p>
+<p>K+는 고정된 closed-book 평가에서 맞힌 질문이라는 행동적 정의다. C+는 정답 문맥, C−는 오도 문맥이다. K−를 모델에 지식이 절대 없다는 뜻으로 사용하지 않는다. 출력 state 순서는 기존과 동일하게 <code>[K+C+, K+C−, K−C−, K−C+]</code>다.</p>
+
+<h2>4. 실제 입력 → 특징 → 4-state 출력</h2>
+<ol><li>기존 질문·문맥 한 행을 원래 Q-first template으로 한 번 prefill한다. gold, K/C 라벨, 답안 completion을 주입하지 않는다.</li><li>질문의 마지막 토큰에서 <strong>Q9, Q13, Q17, Q21, Q25</strong>를 관찰한다. 프롬프트 마지막 위치의 L13도 읽는다. 층 목록은 이번 제안으로 미리 고정한 후보이며, 논문에서 보장된 최적층 목록이 아니다.</li><li>fit 부분에서만 각 Q층의 평균을 빼고 PCA16을 적합한다. <code>whiten=False</code>. 원 hidden 좌표별 사전 표준화는 하지 않는다. 각각 16차원 벡터를 연결하여 K의 80차원 입력을 만든다. 판독기용 후단 StandardScaler는 fit에서만 적합한다.</li><li>K 판독기는 기존과 같은 LogisticRegression(C=0.1, lbfgs, max_iter=2000, class_weight=None, seed=42)이다. C는 모든 새 방법에서 <strong>같은 L13-last C 예측값</strong>을 재사용한다.</li><li>K와 C 확률은 최종 판정 시에만 결합한다. 벡터 특징을 처음부터 하나의 점수로 대체하지 않는다.</li></ol>
+<div class="formula">zK = concat(PCA16(Q9), PCA16(Q13), PCA16(Q17), PCA16(Q21), PCA16(Q25)) ∈ R80<br>pK = sigmoid(wKᵀ standardize(zK) + bK)<br>pC = frozen E18A M1 C probability for this outer-test row<br>p4 = [pK·pC, pK·(1−pC), (1−pK)·(1−pC), (1−pK)·pC]</div>
+<p class="note">p4는 조건부 독립을 가정한 기존 factor decoder 규약이다. K/C가 실제로 독립인지는 별도 가설이며, 이번 실험에서 결합 규칙까지 바꾸면 K 표현 변화의 효과가 섞인다. Q 위치의 causal context independence는 K 신호의 존재·충분성을 보장하지 않는다.</p>
+
+<h2>5. 핵심 비교군 — 새 판독기는 두 개만</h2>
+<div class="scroll"><table><thead><tr><th>ID</th><th>K 입력</th><th>C 입력 / 확률</th><th>역할</th></tr></thead><tbody>
+<tr><td>A0</td><td>기존 L13 joint4</td><td>기존 joint4</td><td>E18A 원래 baseline 0.622954 앵커</td></tr>
+<tr><td>A1</td><td>L13-last full 4096D</td><td>E18A M1 C</td><td>동일층 factor 0.634245 앵커</td></tr>
+<tr><td>A2</td><td>Q13 full 4096D</td><td>E18A M1 C</td><td>M3 0.641023 앵커. 압축 때문에 나빠진 대조군만 이기는 것을 방지</td></tr>
+<tr><td>B0</td><td>Q13 PCA80</td><td>E18A M1 C와 동일</td><td><strong>주 대조군</strong>: K 차원 80</td></tr>
+<tr><td>B1</td><td>Q9/13/17/21/25 각각 PCA16 → 80D</td><td>E18A M1 C와 동일</td><td><strong>주 방법</strong>: B1−B0만 주 비교</td></tr>
+</tbody></table></div>
+<p>80D 대조는 판독기 입력 차원을 맞추지만, 단일층과 여러 층이 가진 정보량까지 같게 만들지는 않는다. 그 정보 차이가 검사 대상이다. B1이 B0를 이기지만 full Q13 A2보다 낮으면 “압축 조건에서 상보성”만 인정하고 실제 개선으로 채택하지 않는다.</p>
+<p><strong>선택적 기전 분석:</strong> 층별 PCA1→5D, 층별 random orthonormal16→80D(seed 3/11/23, 전부 보고), 각 단일층 PCA80. 이들은 사후 최고 모델 선택·주 비교 대체에 사용하지 않는다. 동일 데이터에서 새 최적층을 발견해도 별도의 후속 가설로 기록한다.</p>
+
+<h2>6. 재사용·누수 방지·수치 검증</h2>
+<ul><li><strong>원래 split 보존:</strong> 질문 그룹 단위 outer 5-fold. 각 fold에서 fit 약60%, utility_fit 약10%, policy_cal 약10%, test 약20%. 같은 질문의 C+/C−는 항상 같은 역할에 둔다. 이번 고정 설정은 utility_fit/policy_cal을 추가 학습에 흡수하지 않는다.</li><li><strong>fit 전용 계산:</strong> PCA, centering, scaler, classifier는 fit 행에서만 적합. 두 문맥을 포함한 원래 행 구성과 row weighting을 유지한다. test의 label·평균·공분산·최적 rank를 사용하지 않는다.</li><li><strong>C 재사용:</strong> 동일 질문·row·fold와 feature/source hash가 맞는 경우 <code>oof_predictions.csv</code>의 M1 <code>pC=p0+p3</code>를 그대로 사용. 모든 B군 C 확률 배열의 해시가 같아야 한다. 새 외부 데이터에는 원본 OOF 확률을 쓸 수 없으며, frozen source-trained C 모델을 별도로 적합·저장해야 한다.</li><li><strong>Q13 뒤집힘 감사:</strong> E18A의 4/612개 flip을 BF16 탓이라고 단정하지 않는다. prefix token ID/hash, 질문 끝 index, left padding mask, position_ids/RoPE, relative-L2, K decision margin을 로그로 남긴다. fit에서 고정한 32개 질문의 paired prompt를 batch4와 개별 실행으로 비교하여 위치/마스크 오류와 수치 차이를 구분한다.</li><li><strong>짝 평균 금지:</strong> test에서 C+와 C−의 Q 특징을 평균하여 K를 강제로 같게 만들지 않는다. 각 행은 그 입력 하나만으로 예측해야 한다. pair는 평가·감사에만 사용한다.</li><li><strong>새 특징 manifest:</strong> 모델 revision, 환경, template/tokenizer hash, 각 prompt hash, layer index, Q/L index, padding/position_ids, dtype, batch, source labels hash를 저장. 기존 Q13/L13 bank와 차이가 있으면 자동 진행하지 말고 원인을 확인한다.</li><li><strong>재현 실패 시:</strong> 기존 앵커와 동등한 환경을 먼저 복구한다. 불가피하게 환경이 달라지면 새 RUN_ID로 모든 앵커를 함께 재실행하고, 과거 값과 새 값을 혼합해 우위로 보고하지 않는다.</li></ul>
+
+<h2>7. 평가와 사전 판정</h2>
+<div class="scroll"><table><thead><tr><th>구분</th><th>고정 규약</th></tr></thead><tbody>
+<tr><td>Primary</td><td>B1−B0의 <strong>pooled OOF 4-state Macro-F1</strong>. fold 평균은 보조 표로만.</td></tr>
+<tr><td>불확실성</td><td>질문 단위 paired bootstrap 2,000회, 양 문맥 함께 resample, seed 고정. 학습·설계 선택 불확실성 전체나 새 데이터 일반화를 포함하는 CI는 아님.</td></tr>
+<tr><td>핵심 보조</td><td>B1−A2, B1−A1, K AUROC/Brier, C+/C−별 K balanced accuracy, 4-state recall/F1, K pair-flip 수, fit/추론 시간·메모리.</td></tr>
+<tr><td>진행 기준</td><td>제안한 공학 기준: B1−B0 ≥ +1.0pp이고 paired 95% CI 하한 &gt;0, B1 point F1 ≥ A2, 어느 state recall도 A2 대비 3pp 넘게 하락하지 않을 것. 이 수치는 논문에서 유도된 기준이 아니라 실행 전 고정하는 선택 규약이다.</td></tr>
+<tr><td>보류</td><td>CI가 0을 포함하면 미결정. B0만 이기고 A2에 못 미치면 압축 기전 관찰로만 남긴다. 여러 비교 중 유리한 것만 골라 성공으로 바꾸지 않는다.</td></tr>
+<tr><td>중단·다음 분기</td><td>K AUROC도 개선하지 못하면 깊이 확장의 이득이 약한 것으로 기록. 즉시 더 넓은 OOF sweep을 하지 않고 K 라벨 정의·토큰 위치·원천 데이터별 오류를 별도 사전 설계로 감사한다.</td></tr>
+</tbody></table></div>
+
+<h2>8. 외부 일반화와 probe-free 목표</h2>
+<p>현재 612개 질문의 E18A 결과를 보고 E18B를 설계했으므로 <strong>개발셋 재사용</strong>이다. 고정 5-fold를 유지해도 이것이 새 독립 test가 되지는 않는다. 최종 목표인 cross-dataset K/C 4-state를 주장하려면 다음 절차가 필요하다.</p>
+<ol><li>외부 QA corpus는 p8s 원천을 먼저 확인하고 질문·정규화된 질문·답 엔티티/출처의 중복을 감사한 뒤 선택한다. 이번 설계에는 아직 접근·확정하지 않은 외부 데이터셋을 사용 완료로 적지 않는다.</li><li>후보는 독립적인 사실 QA에서 사전 고정 seed로 뽑은 800개 질문(문맥 쌍 1,600행). C+는 검증된 근거, C−는 답 엔티티 치환 등 일관된 오도 규칙으로 만들고 문법·길이·치환 아티팩트를 별도 감사한다. K는 같은 고정 모델의 closed-book correctness로 평가자가 생성한다.</li><li>원천 p8s만으로 모델·PCA·scaler·threshold를 고정. 외부 데이터의 라벨뿐 아니라 feature normalization 통계도 적합에 사용하지 않는다. 질문·문맥만으로 예측을 저장하고 해시를 확정한 다음 평가자가 K/C 라벨을 join한다.</li><li>외부 4-state Macro-F1, 각 state recall, K/C 지표와 질문 bootstrap을 보고. 원천보다 좋아졌다는 식의 단순 비교 대신 동일 외부 질문에서 source-trained B1과 source-trained B0/A2를 비교한다. 라벨 희소성으로 CI가 넓으면 그 한계를 그대로 보고한다.</li></ol>
+<div class="callout warn"><strong>범위:</strong> E18B는 지도 판독기를 쓰는 표현 진단이다. 이를 probe-free 시스템이라고 부르지 않는다. 고정 centroid·PCA 방향·threshold도 라벨로 선택해 상태를 예측하면 분류 장치라는 사실은 남는다. 최종 운영 규약은 학습된 readout 제거 여부, 허용하는 고정 gate, feature discovery에 쓴 라벨을 따로 명시해야 한다.</div>
+<p>성공 시 후속 E18C에서만 진단된 표현과 개입 효과를 분리하여 평가한다. ITI/CAA에서 착안한 고정 개입을 no intervention, +direction, −direction, norm-matched random과 비교한다. 개입 위치·강도는 외부 test 전에 고정하고, 상태 F1과 별도로 실제 QA EM 및 오도 문맥에 대한 손상률을 측정한다. 조건부 routing이 필요하면 조건 gate 자체의 검증이 추가로 필요하다. 현재 단계에서는 그 gate나 steering 성공을 주장하지 않는다.</p>
+
+<h2>9. 구현·실행 순서와 결과물</h2>
+<ol><li><strong>Cell 0–2:</strong> 모델·환경·source/split hashes 검증, 고정 config 저장. E18A 입력 다운로드 수정(gdown+SHA256 검증) 재사용.</li><li><strong>Cell 3:</strong> 기존 E18A 앵커/OOF를 로드하고 state·row·question·fold 정합성 검사. C 확률을 읽어 hash로 잠금.</li><li><strong>Cell 4:</strong> 질문 index 감사 및 fit-only 32-question 수치 재현 감사.</li><li><strong>Cell 5:</strong> A100에서 Q9/Q13/Q17/Q21/Q25/L13 특징을 한 번의 중립 forward로 수집. E18A는 필요한 4개 새 층을 저장하지 않았으므로 cache만으로 B1을 실행할 수 없다. full sequence logits·답 생성은 불필요하다.</li><li><strong>Cell 6:</strong> fold마다 fit PCA/scaler → B0/B1 K 판독기 → 고정 C와 결합 → test 예측. fold별 estimator/scaler/PCA를 저장.</li><li><strong>Cell 7:</strong> pooled/fold/per-state 지표, primary CI, K flip 감사, 사전 판정표 작성.</li><li><strong>Cell 8:</strong> 결과 폴더와 ZIP 저장. Colab notebook은 실행된 출력까지 저장. 외부 평가와 steering은 자동으로 시작하지 않는다.</li></ol>
+<p><strong>예정 RUN_ID:</strong> <code>E18B_qmultiK_fixedC_v1</code>. 원본 feature/OOF를 덮어쓰지 않는다. 저장물은 config, source/feature hashes, split CSV, PCA/scaler/model, C_probability_lock, OOF_predictions, summary, paired_primary, per_state, question_invariance_audit, environment, implementation_hashes, RESULTS_KO다.</p>
+<p>새 bank의 순수 배열 크기: 1,224행×6개 표현×4,096×2byte ≈ 57.4MiB(BF16), float32 변환 시 약114.8MiB. 이는 모델 메모리·추가 head 특징·중간 activation을 제외한 산술 추정이며 실행 시간 보장은 아니다. PCA/로지스틱 학습은 CPU에서 가능하고 새 중립 bank 수집에 GPU가 필요하다.</p>
+
+<h2>10. 고정 설정 초안</h2>
+<pre>experiment: E18B_qmultiK_fixedC_v1
+status: proposed_not_executed
+purpose: supervised_representation_diagnostic
+input: original_E14_qfirst_single_neutral_prefill
+model_revision: 0e9e39f249a16976918f6564b8830bc894c89659
+layer_indexing: zero_based_decoder_block_output
+K_token: last_question_token_before_context
+K_layers: [9, 13, 17, 21, 25]
+C_token: last_prompt_token
+C_layer: 13
+K_main: concat_per_layer_PCA16
+K_control: Q13_PCA80
+pca: {center: true, whiten: false, svd_solver: full,
+      random_state: 42, fit_partition_only: true}
+post_PCA_scaler: StandardScaler_fit_only
+classifier: {type: LogisticRegression, C: 0.1, solver: lbfgs,
+             max_iter: 2000, class_weight: null, random_state: 42}
+C_policy: reuse_E18A_M1_OOF_C_probabilities_with_exact_row_fold_hash_checks
+outer_folds: E14_original_question_grouped_5
+partitions: {fit: 0.60, utility_fit: 0.10, policy_cal: 0.10, test: 0.20}
+state_order: [K+C+, K+C-, K-C-, K-C+]
+primary: B1_minus_B0_pooled_OOF_4state_macro_F1
+bootstrap: {unit: question_pair, reps: 2000, seed: 42}
+selection_from_outer_test: prohibited
+test_pair_feature_averaging: prohibited
+runtime_probe_free_claim: false
+QA_or_steering_claim: false
+external_validation: required_before_generalization_claim</pre>
+<footer class="small"><strong>작성 근거:</strong> E18A 실제 실행 결과와 OOF 재분석; 위 10편 원문 메소드. 설계의 layer set·rank·판정 기준은 이번 후속 가설로 제안한 값이며 성능이 입증된 값이 아니다. 원본 결과: <a href="https://drive.google.com/file/d/16gsGWwRrFwTs-vg_v7qRf28eEW6PhERy/view?usp=drivesdk">E18A 결과 ZIP</a>.</footer>
+</main></body></html>
