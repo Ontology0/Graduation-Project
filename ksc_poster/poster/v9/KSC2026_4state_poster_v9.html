@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>KSC 2026 · 지식–문맥 4-state 판독 · A1 포스터 (v9)</title>
+<style>
+  @page { size: 594mm 841mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #080b10; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact;
+         font-family: Calibri, Carlito, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
+  .poster { position: relative; width: 594mm; height: 841mm; overflow: hidden; background: #080b10; }
+  .shape { position: absolute; left: 0; top: 0; width: 594mm; height: 841mm; overflow: visible; }
+  .tb { position: absolute; display: flex; flex-direction: column; overflow: hidden; white-space: pre-wrap;
+         word-break: keep-all; }
+  .tb p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="poster">
+
+<div class="group" data-name="00 header">
+<div class="group" data-name="title band">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="0" y="0" width="594" height="77" rx="0.0" fill="#0c1218" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="0" y="75.6" width="594" height="1.4" rx="0.0" fill="#cdff5f" stroke="none"/></svg>
+<div class="tb" data-fit="title-ko" style="left:8mm;top:5mm;width:578mm;height:38mm;justify-content:flex-start;text-align:center;line-height:1.1;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:48pt;font-weight:750">대규모 언어모델의 어텐션 헤드를 이용한</span></p><p><span style="color:#cdff5f;font-size:48pt;font-weight:750">지식–문맥 4-state 판독</span><span style="color:#f2f5f5;font-size:48pt;font-weight:750">과 소량 라벨 조건에서의 성능 평가</span></p></div>
+<div class="tb" data-fit="title-en" style="left:8mm;top:43mm;width:578mm;height:11mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:25pt;font-weight:400">Reading Four Knowledge–Context States in Large Language Models with Attention Heads and Limited Labels</span></p></div>
+<div class="tb" data-fit="authors" style="left:8mm;top:54mm;width:578mm;height:10.5mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:24pt;font-weight:750">박세령  ·  손현경  ·  이다영  ·  황의원   |   이화여자대학교 컴퓨터공학과</span></p></div>
+<div class="tb" data-fit="emails" style="left:8mm;top:64.5mm;width:578mm;height:10.5mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">03.ryeong@ewhain.net,  bbberylll@ewhain.net,  ekdudbox@ewhain.net,  uiwon.hwang@ewha.ac.kr</span></p></div>
+</div>
+<div class="group" data-name="kpi-strip">
+<div class="group" data-name="kpi-1">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="18.85" y="80.5" width="1.4" height="40" rx="0.0" fill="#cdff5f" stroke="none"/></svg>
+<div class="tb" data-fit="label" style="left:23.35mm;top:80.5mm;width:137.5mm;height:12.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:26pt;font-weight:750">4-state 판독 Macro-F1</span></p></div>
+<div class="tb" data-fit="value" style="left:23.35mm;top:89.5mm;width:137.5mm;height:23mm;justify-content:center;text-align:left;line-height:1.0;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:50pt;font-weight:750">0.612</span></p></div>
+<div class="tb" data-fit="detail" style="left:23.35mm;top:111mm;width:137.5mm;height:10.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:22pt;font-weight:400">학습 122문항 · 평가 490문항 · 5회 평균</span></p></div>
+</div>
+<div class="group" data-name="kpi-2">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="164.35" y="80.5" width="1.4" height="40" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="label" style="left:168.85mm;top:80.5mm;width:137.5mm;height:12.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:26pt;font-weight:750">C(문서 정오) 판독 AUROC</span></p></div>
+<div class="tb" data-fit="value" style="left:168.85mm;top:89.5mm;width:137.5mm;height:23mm;justify-content:center;text-align:left;line-height:1.0;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#b9a2ff;font-size:50pt;font-weight:750">0.920</span></p></div>
+<div class="tb" data-fit="detail" style="left:168.85mm;top:111mm;width:137.5mm;height:10.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:22pt;font-weight:400">K− 질문에서도 0.893</span></p></div>
+</div>
+<div class="group" data-name="kpi-3">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="309.85" y="80.5" width="1.4" height="40" rx="0.0" fill="#ffd166" stroke="none"/></svg>
+<div class="tb" data-fit="label" style="left:314.35mm;top:80.5mm;width:137.5mm;height:12.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:26pt;font-weight:750">K(기억 정오) 판독 AUROC</span></p></div>
+<div class="tb" data-fit="value" style="left:314.35mm;top:89.5mm;width:137.5mm;height:23mm;justify-content:center;text-align:left;line-height:1.0;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#ffd166;font-size:50pt;font-weight:750">0.813</span></p></div>
+<div class="tb" data-fit="detail" style="left:314.35mm;top:111mm;width:137.5mm;height:10.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:22pt;font-weight:400">답변 생성 없이, 같은 prefill에서</span></p></div>
+</div>
+<div class="group" data-name="kpi-4">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="455.35" y="80.5" width="1.4" height="40" rx="0.0" fill="#5de5ff" stroke="none"/></svg>
+<div class="tb" data-fit="label" style="left:459.85mm;top:80.5mm;width:126.15mm;height:12.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:26pt;font-weight:750">판독 입력 차원 절감</span></p></div>
+<div class="tb" data-fit="value" style="left:459.85mm;top:89.5mm;width:126.15mm;height:23mm;justify-content:center;text-align:left;line-height:1.0;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#5de5ff;font-size:46pt;font-weight:750">68.8–78.1%</span></p></div>
+<div class="tb" data-fit="detail" style="left:459.85mm;top:111mm;width:126.15mm;height:10.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:22pt;font-weight:400">32헤드 4,096 → 7–10헤드 896–1,280</span></p></div>
+</div>
+</div>
+</div>
+<div class="group" data-name="01 analogy">
+<div class="group" data-name="01 analogy/heading">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="8" y="123.6" width="578" height="162.4" rx="3" fill="#0c1218" stroke="#42525e" stroke-width="1.676"/></svg>
+<div class="tb" data-fit="number" style="left:14.46mm;top:127.5mm;width:24mm;height:16.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:32pt;font-weight:750">1</span></p></div>
+<div class="tb" data-fit="title" style="left:35mm;top:127mm;width:470mm;height:17mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:35pt;font-weight:750">시험장의 학생: 공부한 기억도, 치팅시트도 틀릴 수 있다</span></p></div>
+<div class="tb" data-fit="tag" style="left:491mm;top:127.5mm;width:90mm;height:16.5mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:1.6pt;"><p><span style="color:#d4dde4;font-size:19pt;font-weight:400">MOTIVATION</span></p></div>
+</div>
+<div class="group" data-name="illustration">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="13" y="144.5" width="225.39999999999998" height="17" rx="2" fill="#10171e" stroke="#4b5c68" stroke-width="0.7"/></svg>
+<div class="tb" data-fit="시험 문제" style="left:18mm;top:144.5mm;width:44mm;height:17mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:20pt;font-weight:400">시험 문제</span></p></div>
+<div class="tb" data-fit="b:고래는 물고기일까?" style="left:57mm;top:144.5mm;width:160mm;height:17mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:27pt;font-weight:750">고래는 물고기일까?</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="65.9" cy="187.35" rx="52.9" ry="21.849999999999998" fill="#141d25" stroke="#ffd166" stroke-width="1.0"/></svg>
+<div class="tb" data-fit="K" style="left:18.75mm;top:167.8mm;width:23mm;height:39.1mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#ffd166;font-size:58pt;font-weight:750">K</span></p></div>
+<div class="tb" data-fit="amber.s20:공부한 기억
+b:“고래는 포유류”" style="left:40.6mm;top:170.1mm;width:78.2mm;height:36.8mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#ffd166;font-size:20.0pt;font-weight:400">공부한 기억</span></p><p><span style="color:#f2f5f5;font-size:25pt;font-weight:750">“고래는 포유류”</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="96.95" cy="214.95" rx="3.4499999999999997" ry="3.4499999999999997" fill="#141d25" stroke="#ffd166" stroke-width="0.9"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="106.14999999999999" cy="223.0" rx="2.3" ry="2.3" fill="#141d25" stroke="#ffd166" stroke-width="0.9"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="109.6" y="213.8" width="36.8" height="27.599999999999998" rx="5" fill="#10171e" stroke="#cdff5f" stroke-width="1.0"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="121.3875" cy="225.5875" rx="2.5875" ry="2.5875" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="134.61249999999998" cy="225.5875" rx="2.5875" ry="2.5875" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><polyline points="121.1,233.925 127.99999999999999,236.225 134.89999999999998,233.925" fill="none" stroke="#cdff5f" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><polygon points="113.05,241.39999999999998 105.0,259.8 151.0,259.8 142.95,241.39999999999998" fill="#10171e" stroke="#cdff5f" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div class="tb" data-fit="LLM" style="left:109.6mm;top:246mm;width:36.8mm;height:11.5mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:21pt;font-weight:750">LLM</span></p></div>
+<div class="tb" data-fit="?" style="left:149.85mm;top:220.7mm;width:20.7mm;height:27.6mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:54pt;font-weight:750">?</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="171.7" y="167.8" width="66.69999999999999" height="82.8" rx="2" fill="#141d25" stroke="#b9a2ff" stroke-width="1.0"/></svg>
+<div class="tb" data-fit="C" style="left:176.3mm;top:170.1mm;width:20.7mm;height:25.3mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#b9a2ff;font-size:54pt;font-weight:750">C</span></p></div>
+<div class="tb" data-fit="시험장
+치팅시트" style="left:194.7mm;top:171.25mm;width:43.7mm;height:23mm;justify-content:center;text-align:left;line-height:1.15;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#b9a2ff;font-size:20pt;font-weight:400">시험장</span></p><p><span style="color:#b9a2ff;font-size:20pt;font-weight:400">치팅시트</span></p></div>
+<div class="tb" data-fit="“고래는
+물고기”" style="left:176.3mm;top:197.7mm;width:62.1mm;height:29.9mm;justify-content:flex-start;text-align:left;line-height:1.2;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:28pt;font-weight:750">“고래는</span></p><p><span style="color:#f2f5f5;font-size:28pt;font-weight:750">물고기”</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="177.45" y1="234.5" x2="231.49999999999997" y2="234.5" stroke="#4b5c68" stroke-width="1.0"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="177.45" y1="242.55" x2="217.7" y2="242.55" stroke="#4b5c68" stroke-width="1.0"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="75.1" y="259.8" width="163.29999999999998" height="4.6" rx="0.0" fill="#35434d" stroke="none"/></svg>
+<div class="tb" data-fit="muted.s21:정답 lime.b:포유류
+mute" style="left:13mm;top:221.85mm;width:85.1mm;height:36.8mm;justify-content:flex-start;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:21.0pt;font-weight:400">정답</span><span style="color:#f2f5f5;font-size:28pt;font-weight:400"> </span><span style="color:#cdff5f;font-size:28pt;font-weight:750">포유류</span></p><p><span style="color:#d4dde4;font-size:21.0pt;font-weight:400">기억 ✓ · 치팅시트 ✗</span></p></div>
+</div>
+<div class="group" data-name="4-state grid">
+<div class="tb" data-fit="amber.b:기억이 맞음  K+" style="left:279.4mm;top:144.5mm;width:149.3mm;height:12mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#ffd166;font-size:26pt;font-weight:750">기억이 맞음  K+</span></p></div>
+<div class="tb" data-fit="amber.b:기억이 틀림  K−" style="left:431.7mm;top:144.5mm;width:149.3mm;height:12mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#ffd166;font-size:26pt;font-weight:750">기억이 틀림  K−</span></p></div>
+<div class="tb" data-fit="violet.b:치팅시트
+맞음
+C+" style="left:244.4mm;top:159.5mm;width:35mm;height:50.75mm;justify-content:center;text-align:center;line-height:1.3;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#b9a2ff;font-size:23pt;font-weight:750">치팅시트</span></p><p><span style="color:#b9a2ff;font-size:23pt;font-weight:750">맞음</span></p><p><span style="color:#b9a2ff;font-size:23pt;font-weight:750">C+</span></p></div>
+<div class="tb" data-fit="violet.b:치팅시트
+틀림
+C−" style="left:244.4mm;top:213.25mm;width:34.36mm;height:50.75mm;justify-content:center;text-align:center;line-height:1.3;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#b9a2ff;font-size:23pt;font-weight:750">치팅시트</span></p><p><span style="color:#b9a2ff;font-size:23pt;font-weight:750">틀림</span></p><p><span style="color:#b9a2ff;font-size:23pt;font-weight:750">C−</span></p></div>
+<div class="group" data-name="cell K+C+">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="279.4" y="159.5" width="149.3" height="50.75" rx="1.5" fill="#10171e" stroke="#4b5c68" stroke-width="0.7"/></svg>
+<div class="tb" data-fit="b:K+C+  muted.s21:n = 362" style="left:348.7mm;top:163.5mm;width:75mm;height:11mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:26pt;font-weight:750">K+C+</span><span style="color:#f2f5f5;font-size:26pt;font-weight:400">  </span><span style="color:#d4dde4;font-size:21.0pt;font-weight:400">n = 362</span></p></div>
+<div class="tb" data-fit="story" style="left:284.4mm;top:177.5mm;width:139.3mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:24pt;font-weight:400">공부도 했고, 치팅시트도 맞다</span></p></div>
+<div class="tb" data-fit="action" style="left:284.4mm;top:191.5mm;width:139.3mm;height:15mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:30pt;font-weight:750">어느 쪽을 따라도 정답</span></p></div>
+</div>
+<div class="group" data-name="cell K−C+">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="431.7" y="159.5" width="149.3" height="50.75" rx="1.5" fill="#131b12" stroke="#cdff5f" stroke-width="1.2"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="436.7" y="163.5" width="35" height="11" rx="1" fill="#cdff5f" stroke="none"/></svg>
+<div class="tb" data-fit="black.b:충돌 상황" style="left:436.7mm;top:163.5mm;width:35mm;height:11mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:20pt;font-weight:750">충돌 상황</span></p></div>
+<div class="tb" data-fit="b:K−C+  muted.s21:n = 250" style="left:501mm;top:163.5mm;width:75mm;height:11mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:26pt;font-weight:750">K−C+</span><span style="color:#f2f5f5;font-size:26pt;font-weight:400">  </span><span style="color:#d4dde4;font-size:21.0pt;font-weight:400">n = 250</span></p></div>
+<div class="tb" data-fit="story" style="left:436.7mm;top:177.5mm;width:139.3mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:24pt;font-weight:400">공부는 못 했지만, 치팅시트가 맞다</span></p></div>
+<div class="tb" data-fit="action" style="left:436.7mm;top:191.5mm;width:139.3mm;height:15mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#b9a2ff;font-size:30pt;font-weight:750">문맥</span><span style="color:#f2f5f5;font-size:30pt;font-weight:750">을 활용해야 한다</span></p></div>
+</div>
+<div class="group" data-name="cell K+C−">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="279.4" y="213.25" width="149.3" height="50.75" rx="1.5" fill="#131b12" stroke="#cdff5f" stroke-width="1.2"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="284.4" y="217.25" width="35" height="11" rx="1" fill="#cdff5f" stroke="none"/></svg>
+<div class="tb" data-fit="black.b:충돌 상황" style="left:284.4mm;top:217.25mm;width:35mm;height:11mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:20pt;font-weight:750">충돌 상황</span></p></div>
+<div class="tb" data-fit="b:K+C−  muted.s21:n = 362" style="left:348.7mm;top:217.25mm;width:75mm;height:11mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:26pt;font-weight:750">K+C−</span><span style="color:#f2f5f5;font-size:26pt;font-weight:400">  </span><span style="color:#d4dde4;font-size:21.0pt;font-weight:400">n = 362</span></p></div>
+<div class="tb" data-fit="story" style="left:284.4mm;top:231.25mm;width:139.3mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:24pt;font-weight:400">공부는 했는데, 치팅시트가 틀렸다</span></p></div>
+<div class="tb" data-fit="action" style="left:284.4mm;top:245.25mm;width:139.3mm;height:15mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#ffd166;font-size:30pt;font-weight:750">기억</span><span style="color:#f2f5f5;font-size:30pt;font-weight:750">을 지키고 문맥을 경계</span></p></div>
+</div>
+<div class="group" data-name="cell K−C−">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="431.7" y="213.25" width="149.3" height="50.75" rx="1.5" fill="#10171e" stroke="#4b5c68" stroke-width="0.7"/></svg>
+<div class="tb" data-fit="b:K−C−  muted.s21:n = 250" style="left:501mm;top:217.25mm;width:75mm;height:11mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:26pt;font-weight:750">K−C−</span><span style="color:#f2f5f5;font-size:26pt;font-weight:400">  </span><span style="color:#d4dde4;font-size:21.0pt;font-weight:400">n = 250</span></p></div>
+<div class="tb" data-fit="story" style="left:436.7mm;top:231.25mm;width:139.3mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:24pt;font-weight:400">공부도 못 했고, 치팅시트도 틀렸다</span></p></div>
+<div class="tb" data-fit="action" style="left:436.7mm;top:245.25mm;width:139.3mm;height:15mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:30pt;font-weight:750">답을 보류할 필요가 있다</span></p></div>
+</div>
+</div>
+<div class="group" data-name="why-4state">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="13" y="268.0" width="568" height="13.5" rx="0.0" fill="#10171e" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="13" y="268.0" width="1.4" height="13.5" rx="0.0" fill="#cdff5f" stroke="none"/></svg>
+<div class="tb" data-fit="text" style="left:18mm;top:268mm;width:561mm;height:13.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:24pt;font-weight:750">왜 4-state?</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">  충돌 여부(K≠C)만으로는 </span><span style="color:#f2f5f5;font-size:24pt;font-weight:750">K+C−</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">/</span><span style="color:#f2f5f5;font-size:24pt;font-weight:750">K−C+</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">를, 정보원 선택만으로는 </span><span style="color:#f2f5f5;font-size:24pt;font-weight:750">K+C+</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">/</span><span style="color:#f2f5f5;font-size:24pt;font-weight:750">K−C−</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">를 구분 못 한다 → </span><span style="color:#cdff5f;font-size:24pt;font-weight:750">두 정보원의 정오를 각각</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400"> 판독</span></p></div>
+</div>
+</div>
+<div class="group" data-name="02 method">
+<div class="group" data-name="02 method/heading">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="8" y="289" width="578" height="160" rx="3" fill="#0c1218" stroke="#42525e" stroke-width="1.676"/></svg>
+<div class="tb" data-fit="number" style="left:14.39mm;top:291mm;width:24mm;height:16.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:32pt;font-weight:750">2</span></p></div>
+<div class="tb" data-fit="title" style="left:35mm;top:291.03mm;width:470mm;height:17mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:35pt;font-weight:750">답변 생성 전, 어텐션 헤드 표현에서 4-state를 읽는다</span></p></div>
+<div class="tb" data-fit="tag" style="left:491mm;top:291mm;width:90mm;height:16.5mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:1.6pt;"><p><span style="color:#d4dde4;font-size:19pt;font-weight:400">METHOD</span></p></div>
+</div>
+<div class="group" data-name="pipeline">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="13" y="310" width="84" height="66" rx="2" fill="#10171e" stroke="#4b5c68" stroke-width="0.7"/></svg>
+<div class="tb" data-fit="b:질문 → violet:문맥 C
+→ 응답 지시
+m" style="left:13mm;top:310mm;width:84mm;height:66mm;justify-content:center;text-align:center;line-height:1.3;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:26pt;font-weight:750">질문</span><span style="color:#f2f5f5;font-size:26pt;font-weight:400"> → </span><span style="color:#b9a2ff;font-size:26pt;font-weight:400">문맥 C</span></p><p><span style="color:#f2f5f5;font-size:26pt;font-weight:400">→ 응답 지시</span></p><p><span style="color:#d4dde4;font-size:19.0pt;font-weight:400">C+ 정답 포함 / C− 치환</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="98.5" y1="347.1" x2="104" y2="347.1" stroke="#d4dde4" stroke-width="1.0"/><polygon points="107,347.1 103.8,348.86 103.8,345.34" fill="#d4dde4"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="109" y="310" width="146" height="66" rx="2.5" fill="#10171e" stroke="#4b5c68" stroke-width="0.7"/></svg>
+<div class="tb" data-fit="Llama-3.1-8B-Instruct · pref" style="left:109mm;top:312.97mm;width:146mm;height:10mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:23pt;font-weight:400">Llama-3.1-8B-Instruct · prefill</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="117.8" y="327.52" width="18" height="17" rx="8.5" fill="#1a242d" stroke="none"/></svg>
+<div class="tb" data-fit="L0" style="left:117.8mm;top:327.52mm;width:18mm;height:17mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:18pt;font-weight:400">L0</span></p></div>
+<div class="tb" data-fit="···" style="left:138.2mm;top:327.52mm;width:9mm;height:17mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:18pt;font-weight:400">···</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="149.6" y="327.52" width="18" height="17" rx="8.5" fill="#1a242d" stroke="none"/></svg>
+<div class="tb" data-fit="L12" style="left:149.6mm;top:327.52mm;width:18mm;height:17mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:18pt;font-weight:400">L12</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="170" y="325.02" width="24" height="22" rx="11.0" fill="#cdff5f" stroke="none"/></svg>
+<div class="tb" data-fit="L13" style="left:170mm;top:325.02mm;width:24mm;height:22mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:21pt;font-weight:750">L13</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="196.4" y="327.52" width="18" height="17" rx="8.5" fill="#1a242d" stroke="none"/></svg>
+<div class="tb" data-fit="L14" style="left:196.4mm;top:327.52mm;width:18mm;height:17mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#aab7c1;font-size:18pt;font-weight:400">L14</span></p></div>
+<div class="tb" data-fit="···" style="left:216.8mm;top:327.52mm;width:9mm;height:17mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#aab7c1;font-size:18pt;font-weight:400">···</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="228.2" y="327.52" width="18" height="17" rx="8.5" fill="#1a242d" stroke="none"/></svg>
+<div class="tb" data-fit="L31" style="left:228.2mm;top:327.52mm;width:18mm;height:17mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#aab7c1;font-size:18pt;font-weight:400">L31</span></p></div>
+<div class="tb" data-fit="lime:L13(14번째 블록)에서 읽기
+muted" style="left:109mm;top:350.85mm;width:146mm;height:22mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:22pt;font-weight:400">L13(14번째 블록)에서 읽기</span></p><p><span style="color:#d4dde4;font-size:22pt;font-weight:400">LLM 가중치 고정 · 답변 생성 전</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="256.5" y1="345.09" x2="262" y2="345.09" stroke="#d4dde4" stroke-width="1.0"/><polygon points="265,345.09 261.8,346.85 261.8,343.33" fill="#d4dde4"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="267" y="310" width="110" height="66" rx="2.5" fill="#10171e" stroke="#4b5c68" stroke-width="0.7"/></svg>
+<div class="tb" data-fit="어텐션 헤드 32개 × 128차원" style="left:267mm;top:312.82mm;width:110mm;height:10mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:22pt;font-weight:400">어텐션 헤드 32개 × 128차원</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="280" cy="329.09" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="292" cy="329.09" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="304" cy="329.09" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="316" cy="329.09" rx="3.2" ry="3.2" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="328" cy="329.09" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="340" cy="329.09" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="352" cy="329.09" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="364" cy="329.09" rx="3.2" ry="3.2" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="280" cy="338.49" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="292" cy="338.49" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="304" cy="338.49" rx="3.2" ry="3.2" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="316" cy="338.49" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="328" cy="338.49" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="340" cy="338.49" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="352" cy="338.49" rx="3.2" ry="3.2" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="364" cy="338.49" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="280" cy="347.89" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="292" cy="347.89" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="304" cy="347.89" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="316" cy="347.89" rx="3.2" ry="3.2" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="328" cy="347.89" rx="3.2" ry="3.2" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="340" cy="347.89" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="352" cy="347.89" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="364" cy="347.89" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="280" cy="357.29" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="292" cy="357.29" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="304" cy="357.29" rx="3.2" ry="3.2" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="316" cy="357.29" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="328" cy="357.29" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="340" cy="357.29" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="352" cy="357.29" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="364" cy="357.29" rx="3.2" ry="3.2" fill="#4b5c68" stroke="none"/></svg>
+<div class="tb" data-fit="lime:● 역할별 선택 7–10개 muted:(예" style="left:267mm;top:363mm;width:110mm;height:11mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:22pt;font-weight:400">●</span><span style="color:#f2f5f5;font-size:22pt;font-weight:400"> 역할별 선택 7–10개 </span><span style="color:#d4dde4;font-size:22pt;font-weight:400">(예시)</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="378.5" y1="342.0" x2="384.0" y2="342.0" stroke="#d4dde4" stroke-width="1.0"/><polygon points="387,342.0 383.8,343.76 383.8,340.24" fill="#d4dde4"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="389" y="310" width="94" height="66" rx="2.5" fill="#cdff5f" stroke="none"/></svg>
+<div class="tb" data-fit="s27.b:연결 → 표준화 → LR
+ink.i:xi" style="left:389mm;top:310mm;width:94mm;height:66mm;justify-content:center;text-align:center;line-height:1.4;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:27.0pt;font-weight:750">연결 → 표준화 → LR</span></p><p><span style="color:#25321a;font-size:25pt;font-weight:400;font-style:italic">x</span><span style="color:#25321a;font-size:17.0pt;font-weight:400;font-style:italic;vertical-align:-0.25em">S</span><span style="color:#25321a;font-size:25pt;font-weight:400"> ∈ ℝ</span><span style="color:#25321a;font-size:17.0pt;font-weight:400;vertical-align:0.55em">128·|S|</span></p><p><span style="color:#25321a;font-size:25pt;font-weight:400">896–1,280차원</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="484.5" y1="342.0" x2="490.0" y2="342.0" stroke="#d4dde4" stroke-width="1.0"/><polygon points="493,342.0 489.8,343.76 489.8,340.24" fill="#d4dde4"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="495" y="312.41" width="41.5" height="23" rx="1.5" fill="#1a242d" stroke="none"/></svg>
+<div class="tb" data-fit="K+C+" style="left:495mm;top:312.41mm;width:41.5mm;height:23mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:25pt;font-weight:750">K+C+</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="539.5" y="312.41" width="41.5" height="23" rx="1.5" fill="#131b12" stroke="#cdff5f" stroke-width="0.9"/></svg>
+<div class="tb" data-fit="K−C+" style="left:539.5mm;top:312.41mm;width:41.5mm;height:23mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:25pt;font-weight:750">K−C+</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="495" y="338.41" width="41.5" height="23" rx="1.5" fill="#131b12" stroke="#cdff5f" stroke-width="0.9"/></svg>
+<div class="tb" data-fit="K+C−" style="left:495mm;top:338.41mm;width:41.5mm;height:23mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:25pt;font-weight:750">K+C−</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="539.5" y="338.41" width="41.5" height="23" rx="1.5" fill="#1a242d" stroke="none"/></svg>
+<div class="tb" data-fit="K−C−" style="left:539.5mm;top:338.41mm;width:41.5mm;height:23mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:25pt;font-weight:750">K−C−</span></p></div>
+<div class="tb" data-fit="4-state 확률" style="left:491mm;top:362mm;width:94mm;height:12mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">4-state 확률</span></p></div>
+</div>
+<div class="group" data-name="role-based head selection">
+<div class="group" data-name="role Memory">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="13" y="380" width="100" height="64" rx="2" fill="#10171e" stroke="#ffd166" stroke-width="0.9"/></svg>
+<div class="tb" data-fit="amber.b:Memory  M" style="left:17.5mm;top:384.5mm;width:91mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#ffd166;font-size:27pt;font-weight:750">Memory  M</span></p></div>
+<div class="tb" data-fit="목표 라벨  K" style="left:17.5mm;top:399mm;width:91mm;height:11mm;justify-content:flex-start;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:24pt;font-weight:400">목표 라벨  K</span></p></div>
+<div class="tb" data-fit="질문 끝 벡터의 크기
+‖i:zi.sub:hi.sup" style="left:17.5mm;top:412mm;width:91mm;height:31mm;justify-content:flex-start;text-align:left;line-height:1.4;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400">질문 끝 벡터의 크기</span></p><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400">‖</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400;font-style:italic">z</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;font-style:italic;vertical-align:-0.25em">h</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;font-style:italic;vertical-align:0.55em">Q</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">‖</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;vertical-align:-0.25em">2</span></p></div>
+</div>
+<div class="group" data-name="role Context">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="116" y="380" width="100" height="64" rx="2" fill="#10171e" stroke="#b9a2ff" stroke-width="0.9"/></svg>
+<div class="tb" data-fit="violet.b:Context  T" style="left:120.5mm;top:384.5mm;width:91mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#b9a2ff;font-size:27pt;font-weight:750">Context  T</span></p></div>
+<div class="tb" data-fit="목표 라벨  C" style="left:120.5mm;top:399mm;width:91mm;height:11mm;justify-content:flex-start;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:24pt;font-weight:400">목표 라벨  C</span></p></div>
+<div class="tb" data-fit="마지막 query의
+문맥 토큰 어텐션 질량" style="left:120.5mm;top:412mm;width:91mm;height:31mm;justify-content:flex-start;text-align:left;line-height:1.4;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400">마지막 query의</span></p><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400">문맥 토큰 어텐션 질량</span></p></div>
+</div>
+<div class="group" data-name="role Conflict">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="219" y="380" width="154" height="64" rx="2" fill="#10171e" stroke="#ff7aa9" stroke-width="0.9"/></svg>
+<div class="tb" data-fit="pink.b:Conflict  X" style="left:223.5mm;top:384.5mm;width:145mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#ff7aa9;font-size:27pt;font-weight:750">Conflict  X</span></p></div>
+<div class="tb" data-fit="목표 라벨  K≠C" style="left:223.5mm;top:399mm;width:145mm;height:11mm;justify-content:flex-start;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:24pt;font-weight:400">목표 라벨  K≠C</span></p></div>
+<div class="tb" data-fit="질문 끝 → 프롬프트 끝 상대 변화량
+i:ri.su" style="left:223.5mm;top:412mm;width:145mm;height:31mm;justify-content:flex-start;text-align:left;line-height:1.4;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400">질문 끝 → 프롬프트 끝 상대 변화량</span></p><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400;font-style:italic">r</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;font-style:italic;vertical-align:-0.25em">h</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400"> = ‖</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400;font-style:italic">z</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;font-style:italic;vertical-align:-0.25em">h</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;font-style:italic;vertical-align:0.55em">L</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400"> − </span><span style="color:#f2f5f5;font-size:24pt;font-weight:400;font-style:italic">z</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;font-style:italic;vertical-align:-0.25em">h</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;font-style:italic;vertical-align:0.55em">Q</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">‖</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;vertical-align:-0.25em">2</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400"> / max(‖</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400;font-style:italic">z</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;font-style:italic;vertical-align:-0.25em">h</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;font-style:italic;vertical-align:0.55em">Q</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">‖</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;vertical-align:-0.25em">2</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">, 10</span><span style="color:#f2f5f5;font-size:16.3pt;font-weight:400;vertical-align:0.55em">−8</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400">)</span></p></div>
+</div>
+<div class="group" data-name="selection rule">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="376" y="380" width="205" height="64" rx="2" fill="#131b12" stroke="#cdff5f" stroke-width="0.9"/></svg>
+<div class="tb" data-fit="lime.b:선별 → 판독" style="left:380.5mm;top:384.5mm;width:196mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:27pt;font-weight:750">선별 → 판독</span></p></div>
+<div class="tb" data-fit="i:si.sub:h = max(AUROC, 1 − " style="left:380.5mm;top:399mm;width:200.5mm;height:44.5mm;justify-content:flex-start;text-align:left;line-height:1.19;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400;font-style:italic">s</span><span style="color:#f2f5f5;font-size:14.3pt;font-weight:400;font-style:italic;vertical-align:-0.25em">h</span><span style="color:#f2f5f5;font-size:21pt;font-weight:400"> = max(AUROC, 1 − AUROC)로 역할별 </span><span style="color:#f2f5f5;font-size:21pt;font-weight:750">상위 4개</span></p><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">합집합 S의 </span><span style="color:#f2f5f5;font-size:21pt;font-weight:750">프롬프트 끝 벡터</span><span style="color:#f2f5f5;font-size:21pt;font-weight:400"> 연결 → L2 다중 클래스 LR</span></p><p><span style="color:#d4dde4;font-size:21.0pt;font-weight:400">선별·표준화·LR은 학습 질문으로만 · 평가 시 고정</span></p><p><span style="color:#d4dde4;font-size:21.0pt;font-weight:400">K+ 확률 = K+ 두 상태의 확률 합 (C+도 동일)</span></p></div>
+</div>
+</div>
+</div>
+<div class="group" data-name="03 setup">
+<div class="group" data-name="03 setup/heading">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="8" y="452" width="578" height="94" rx="3" fill="#0c1218" stroke="#42525e" stroke-width="1.676"/></svg>
+<div class="tb" data-fit="number" style="left:14.59mm;top:454mm;width:24mm;height:16.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:32pt;font-weight:750">3</span></p></div>
+<div class="tb" data-fit="title" style="left:35mm;top:455.09mm;width:470mm;height:17mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:35pt;font-weight:750">데이터와 평가 설정</span></p></div>
+<div class="tb" data-fit="tag" style="left:491mm;top:454mm;width:90mm;height:16.5mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:1.6pt;"><p><span style="color:#d4dde4;font-size:19pt;font-weight:400">SETUP</span></p></div>
+</div>
+<div class="group" data-name="data">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="13" y="472.09" width="186" height="68.91" rx="2" fill="#10171e" stroke="none"/></svg>
+<div class="tb" data-fit="b:데이터 muted.s22:PopQA 기반" style="left:17.5mm;top:475.5mm;width:177mm;height:13mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:29pt;font-weight:750">데이터</span><span style="color:#f2f5f5;font-size:29pt;font-weight:400"> </span><span style="color:#d4dde4;font-size:22.0pt;font-weight:400">PopQA 기반</span></p></div>
+<div class="tb" data-fit="b:질문 612개 × 문맥 2개 = b:입력 1,2" style="left:17.5mm;top:490.5mm;width:177mm;height:52mm;justify-content:flex-start;text-align:left;line-height:1.26;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:26pt;font-weight:750">질문 612개</span><span style="color:#f2f5f5;font-size:26pt;font-weight:400"> × 문맥 2개 = </span><span style="color:#f2f5f5;font-size:26pt;font-weight:750">입력 1,224개</span></p><p><span style="color:#f2f5f5;font-size:26pt;font-weight:400">C+: 정답이 든 Wikipedia 문맥</span></p><p><span style="color:#f2f5f5;font-size:26pt;font-weight:400">C−: 정답을 다른 답으로 치환</span></p><p><span style="color:#ffd166;font-size:26pt;font-weight:750">K+ 362문항</span><span style="color:#f2f5f5;font-size:26pt;font-weight:400">   ·   </span><span style="color:#ffd166;font-size:26pt;font-weight:750">K− 250문항</span></p></div>
+</div>
+<div class="group" data-name="splits">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="202" y="472.09" width="379" height="68.91" rx="2" fill="#10171e" stroke="none"/></svg>
+<div class="tb" data-fit="b:평가 분할 muted.s22:5회 반복" style="left:206.5mm;top:475.5mm;width:88.94mm;height:13mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:29pt;font-weight:750">평가 분할</span><span style="color:#f2f5f5;font-size:29pt;font-weight:400"> </span><span style="color:#d4dde4;font-size:22.0pt;font-weight:400">5회 반복</span></p></div>
+<div class="tb" data-fit="평가 A" style="left:206.5mm;top:490.5mm;width:32mm;height:15mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:26pt;font-weight:750">평가 A</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="238.5" y="490.5" width="66.57908496732027" height="15" rx="1" fill="#cdff5f" stroke="none"/></svg>
+<div class="tb" data-fit="학습 122" style="left:238.5mm;top:490.5mm;width:66.58mm;height:15mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:24pt;font-weight:750">학습 122</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="305.8790849673203" y="490.5" width="269.82091503267975" height="15" rx="1" fill="#5de5ff" stroke="none"/></svg>
+<div class="tb" data-fit="평가 490" style="left:305.88mm;top:490.5mm;width:269.82mm;height:15mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:24pt;font-weight:750">평가 490</span></p></div>
+<div class="tb" data-fit="평가 B" style="left:206.5mm;top:508.5mm;width:32mm;height:15mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:26pt;font-weight:750">평가 B</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="238.5" y="508.5" width="66.57908496732027" height="15" rx="1" fill="#cdff5f" stroke="none"/></svg>
+<div class="tb" data-fit="학습 122" style="left:238.5mm;top:508.5mm;width:66.58mm;height:15mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:24pt;font-weight:750">학습 122</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="305.8790849673203" y="508.5" width="202.44183006535945" height="15" rx="1" fill="#6f8a3a" stroke="none"/></svg>
+<div class="tb" data-fit="(80% 학습 시 +368)" style="left:305.88mm;top:508.5mm;width:202.44mm;height:15mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400">(80% 학습 시 +368)</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="509.12091503267976" y="508.5" width="66.57908496732027" height="15" rx="1" fill="#5de5ff" stroke="none"/></svg>
+<div class="tb" data-fit="평가 122" style="left:509.12mm;top:508.5mm;width:66.58mm;height:15mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:24pt;font-weight:750">평가 122</span></p></div>
+<div class="tb" data-fit="평가 A는 lime.b:20% 라벨로 학습하고, 평" style="left:206.5mm;top:527.5mm;width:370mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:23pt;font-weight:400">평가 A는 </span><span style="color:#cdff5f;font-size:23pt;font-weight:750">20% 라벨</span><span style="color:#f2f5f5;font-size:23pt;font-weight:400">로 학습하고, 평가 B는 학습 비율 20%와 80%를 비교</span></p></div>
+</div>
+</div>
+<div class="group" data-name="04 results">
+<div class="group" data-name="04 results/heading">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="8" y="549" width="578" height="240.78" rx="3" fill="#0c1218" stroke="#42525e" stroke-width="1.676"/></svg>
+<div class="tb" data-fit="number" style="left:14.59mm;top:551mm;width:24mm;height:16.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:32pt;font-weight:750">4</span></p></div>
+<div class="tb" data-fit="title" style="left:36.59mm;top:551.73mm;width:470mm;height:17mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:35pt;font-weight:750">결과: 적은 헤드·적은 라벨로도 4-state를 읽는다</span></p></div>
+<div class="tb" data-fit="tag" style="left:491mm;top:551mm;width:90mm;height:16.5mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:1.6pt;"><p><span style="color:#d4dde4;font-size:19pt;font-weight:400">RESULTS</span></p></div>
+</div>
+<div class="group" data-name="a macro-f1">
+<div class="tb" data-fit="lime.b:① b:Macro-F1 white.s2" style="left:14.59mm;top:569.88mm;width:240mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:27pt;font-weight:750">①</span><span style="color:#f2f5f5;font-size:27pt;font-weight:400"> </span><span style="color:#f2f5f5;font-size:27pt;font-weight:750">Macro-F1</span><span style="color:#f2f5f5;font-size:27pt;font-weight:400"> </span><span style="color:#f2f5f5;font-size:20.0pt;font-weight:400">평가 A · 5회 평균 ± 표준편차 · 축 0.56부터</span></p></div>
+<div class="tb" data-fit="white:● λ=10 고정    cyan:● 내부" style="left:264.59mm;top:568.82mm;width:152mm;height:12mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">●</span><span style="color:#f2f5f5;font-size:21pt;font-weight:400"> λ=10 고정    </span><span style="color:#5de5ff;font-size:21pt;font-weight:400">●</span><span style="color:#f2f5f5;font-size:21pt;font-weight:400"> 내부 CV</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="106.59" y1="582.82" x2="106.59" y2="652.82" stroke="#4b5c68" stroke-width="0.5"/></svg>
+<div class="tb" data-fit="0.56" style="left:93.59mm;top:653.32mm;width:26mm;height:10mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.56</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="172.59" y1="582.82" x2="172.59" y2="652.82" stroke="#4b5c68" stroke-width="0.5"/></svg>
+<div class="tb" data-fit="0.58" style="left:159.59mm;top:653.32mm;width:26mm;height:10mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.58</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="238.59" y1="582.82" x2="238.59" y2="652.82" stroke="#4b5c68" stroke-width="0.5"/></svg>
+<div class="tb" data-fit="0.60" style="left:225.59mm;top:653.32mm;width:26mm;height:10mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.60</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="304.59" y1="582.82" x2="304.59" y2="652.82" stroke="#4b5c68" stroke-width="0.5"/></svg>
+<div class="tb" data-fit="0.62" style="left:291.59mm;top:653.32mm;width:26mm;height:10mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.62</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="370.59" y1="582.82" x2="370.59" y2="652.82" stroke="#4b5c68" stroke-width="0.5"/></svg>
+<div class="tb" data-fit="0.64" style="left:357.59mm;top:653.32mm;width:26mm;height:10mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.64</span></p></div>
+<div class="tb" data-fit="역할별 7–10헤드" style="left:14.59mm;top:582.82mm;width:90mm;height:16mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:24pt;font-weight:750">역할별 7–10헤드</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="239.25" y1="587.62" x2="319.11" y2="587.62" stroke="#cdff5f" stroke-width="1.3"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="279.18" cy="587.62" rx="2.4" ry="2.4" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="242.88" y1="594.02" x2="343.2" y2="594.02" stroke="#5de5ff" stroke-width="1.3"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="293.04" cy="594.02" rx="2.4" ry="2.4" fill="#5de5ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.6123
+cyan:0.6165" style="left:372.59mm;top:582.32mm;width:44mm;height:17mm;justify-content:center;text-align:right;line-height:1.08;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">0.6123</span></p><p><span style="color:#5de5ff;font-size:21pt;font-weight:750">0.6165</span></p></div>
+<div class="tb" data-fit="전체 32헤드" style="left:14.59mm;top:600.32mm;width:90mm;height:16mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400">전체 32헤드</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="243.21" y1="605.12" x2="319.11" y2="605.12" stroke="#f2f5f5" stroke-width="1.3"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="281.16" cy="605.12" rx="2.4" ry="2.4" fill="#f2f5f5" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="248.16" y1="611.52" x2="340.56" y2="611.52" stroke="#5de5ff" stroke-width="1.3"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="294.36" cy="611.52" rx="2.4" ry="2.4" fill="#5de5ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.6129
+cyan:0.6169" style="left:372.59mm;top:599.82mm;width:44mm;height:17mm;justify-content:center;text-align:right;line-height:1.08;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.6129</span></p><p><span style="color:#5de5ff;font-size:21pt;font-weight:400">0.6169</span></p></div>
+<div class="tb" data-fit="블록 출력" style="left:14.59mm;top:617.82mm;width:90mm;height:16mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400">블록 출력</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="151.14" y1="622.62" x2="248.82" y2="622.62" stroke="#f2f5f5" stroke-width="1.3"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="199.98" cy="622.62" rx="2.4" ry="2.4" fill="#f2f5f5" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="128.04" y1="629.02" x2="275.88" y2="629.02" stroke="#5de5ff" stroke-width="1.3"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="201.96" cy="629.02" rx="2.4" ry="2.4" fill="#5de5ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.5883
+cyan:0.5889" style="left:372.59mm;top:617.32mm;width:44mm;height:17mm;justify-content:center;text-align:right;line-height:1.08;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.5883</span></p><p><span style="color:#5de5ff;font-size:21pt;font-weight:400">0.5889</span></p></div>
+<div class="tb" data-fit="무작위 동일 수" style="left:14.59mm;top:635.32mm;width:90mm;height:16mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:24pt;font-weight:400">무작위 동일 수</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="197.34" y1="640.12" x2="254.1" y2="640.12" stroke="#f2f5f5" stroke-width="1.3"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="225.72" cy="640.12" rx="2.4" ry="2.4" fill="#f2f5f5" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="191.4" y1="646.52" x2="293.04" y2="646.52" stroke="#5de5ff" stroke-width="1.3"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><ellipse cx="242.22" cy="646.52" rx="2.4" ry="2.4" fill="#5de5ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.5961
+cyan:0.6011" style="left:372.59mm;top:634.82mm;width:44mm;height:17mm;justify-content:center;text-align:right;line-height:1.08;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.5961</span></p><p><span style="color:#5de5ff;font-size:21pt;font-weight:400">0.6011</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="420.59" y="569.47" width="162" height="81.03" rx="2" fill="#10171e" stroke="none"/></svg>
+<div class="tb" data-fit="f1-diff-title" style="left:423.93mm;top:571.1mm;width:150mm;height:13mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:27pt;font-weight:750">②</span><span style="color:#f2f5f5;font-size:27pt;font-weight:400"> </span><span style="color:#f2f5f5;font-size:27pt;font-weight:750">Macro-F1 차이</span><span style="color:#f2f5f5;font-size:27pt;font-weight:400"> (</span><span style="color:#d4dde4;font-size:21pt;font-weight:400">λ=10 고정)</span></p></div>
+<div class="tb" data-fit="f1-takeaway" style="left:427.65mm;top:583.47mm;width:153mm;height:62mm;justify-content:center;text-align:left;line-height:1.27;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:26pt;font-weight:750">전체 32헤드와 블록 출력 비교</span></p><p><span style="color:#f2f5f5;font-size:22pt;font-weight:400">+0.0245   95% CI [0.0126, 0.0367]</span></p><p><span style="color:#f2f5f5;font-size:8pt;font-weight:400"> </span></p><p><span style="color:#cdff5f;font-size:26pt;font-weight:750">7-10 헤드와 전체 32헤드 비교</span></p><p><span style="color:#f2f5f5;font-size:22pt;font-weight:400">−0.0006   95% CI [−0.0120, 0.0108]</span></p><p><span style="color:#f2f5f5;font-size:18pt;font-weight:400">(20% 라벨 범위)</span></p></div>
+</div>
+<div class="group" data-name="row separators">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="13" y1="666" x2="581" y2="666" stroke="#4b5c68" stroke-width="0.5"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="113" y1="669" x2="113" y2="788.5" stroke="#4b5c68" stroke-width="0.5"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="373" y1="669" x2="373" y2="788.5" stroke="#4b5c68" stroke-width="0.5"/></svg>
+</div>
+<div class="group" data-name="c dimensions">
+<div class="tb" data-fit="lime.b:③ b:판독 입력 차원" style="left:13mm;top:670.59mm;width:96mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:27pt;font-weight:750">③</span><span style="color:#f2f5f5;font-size:27pt;font-weight:400"> </span><span style="color:#f2f5f5;font-size:27pt;font-weight:750">판독 입력 차원</span></p></div>
+<div class="tb" data-fit="전체 32헤드 / 블록" style="left:13mm;top:686mm;width:96mm;height:10mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">전체 32헤드 / 블록</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="13" y="697" width="96" height="11" rx="0.0" fill="#f2f5f5" stroke="none"/></svg>
+<div class="tb" data-fit="4,096" style="left:13mm;top:697mm;width:94mm;height:11mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:21pt;font-weight:750">4,096</span></p></div>
+<div class="tb" data-fit="역할별 7–10헤드" style="left:13mm;top:714mm;width:96mm;height:10mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:21pt;font-weight:750">역할별 7–10헤드</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="13" y="725" width="21.0" height="11" rx="0.0" fill="#cdff5f" stroke="none"/></svg>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="34.0" y="725" width="9.0" height="11" rx="0.0" fill="#6f8a3a" stroke="none"/></svg>
+<div class="tb" data-fit="896–1,280" style="left:45mm;top:725mm;width:65.28mm;height:11mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:21pt;font-weight:750">896–1,280</span></p></div>
+<div class="tb" data-fit="lime.b:68.8–78.1% 절감" style="left:13mm;top:743mm;width:96mm;height:15mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:30pt;font-weight:750">68.8–78.1% 절감</span></p></div>
+<div class="tb" data-fit="Macro-F1은 32헤드와
+비슷 (차이 −0.00" style="left:13mm;top:759mm;width:96mm;height:27mm;justify-content:center;text-align:left;line-height:1.3;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">Macro-F1은 32헤드와</span></p><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">비슷 (차이 −0.0006)</span></p></div>
+</div>
+<div class="group" data-name="d auroc">
+<div class="tb" data-fit="lime.b:④ b:K/C 판독 AUROC" style="left:117mm;top:670.06mm;width:252mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:27pt;font-weight:750">④</span><span style="color:#f2f5f5;font-size:27pt;font-weight:400"> </span><span style="color:#f2f5f5;font-size:27pt;font-weight:750">K/C 판독 AUROC</span></p></div>
+<div class="tb" data-fit="모델 내부 표현" style="left:118mm;top:685.38mm;width:75mm;height:10mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">모델 내부 표현</span></p></div>
+<div class="tb" data-fit="K" style="left:193mm;top:685.38mm;width:58.67mm;height:10mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:22pt;font-weight:750">K</span></p></div>
+<div class="tb" data-fit="C" style="left:251.67mm;top:685.38mm;width:58.67mm;height:10mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:22pt;font-weight:750">C</span></p></div>
+<div class="tb" data-fit="K−에서 C" style="left:310.33mm;top:685.38mm;width:58.67mm;height:10mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:22pt;font-weight:750">K−에서 C</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="117" y="695.88" width="252" height="13.8" rx="1" fill="#131b12" stroke="none"/></svg>
+<div class="tb" data-fit="역할별 7–10헤드" style="left:118mm;top:695.88mm;width:75mm;height:13.8mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:21pt;font-weight:750">역할별 7–10헤드</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="195" y="700.38" width="15.46" height="5.5" rx="0.0" fill="#ffd166" stroke="none"/></svg>
+<div class="tb" data-fit="0.8134" style="left:217.67mm;top:695.88mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">0.8134</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="254.67" y="700.38" width="20.72" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.9200" style="left:276.33mm;top:695.88mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">0.9200</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="313.33" y="700.38" width="19.41" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.8934" style="left:335mm;top:695.88mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">0.8934</span></p></div>
+<div class="tb" data-fit="전체 32헤드" style="left:118mm;top:710.18mm;width:75mm;height:13.8mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">전체 32헤드</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="195" y="714.68" width="15.46" height="5.5" rx="0.0" fill="#ffd166" stroke="none"/></svg>
+<div class="tb" data-fit="0.8133" style="left:217.67mm;top:710.18mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.8133</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="254.67" y="714.68" width="20.53" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.9162" style="left:276.33mm;top:710.18mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.9162</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="313.33" y="714.68" width="18.94" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.8839" style="left:335mm;top:710.18mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.8839</span></p></div>
+<div class="tb" data-fit="블록 출력" style="left:118mm;top:724.48mm;width:75mm;height:13.8mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">블록 출력</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="195" y="728.98" width="15.34" height="5.5" rx="0.0" fill="#ffd166" stroke="none"/></svg>
+<div class="tb" data-fit="0.8110" style="left:217.67mm;top:724.48mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.8110</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="254.67" y="728.98" width="19.6" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.8972" style="left:276.33mm;top:724.48mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.8972</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="313.33" y="728.98" width="17.7" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.8588" style="left:335mm;top:724.48mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.8588</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><line x1="117" y1="738.43" x2="369" y2="738.43" stroke="#4b5c68" stroke-width="0.5"/></svg>
+<div class="tb" data-fit="문맥 글자만 (TF-IDF)" style="left:118mm;top:740.46mm;width:75mm;height:10mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">문맥 글자만 (TF-IDF)</span></p></div>
+<div class="tb" data-fit="word 단위" style="left:118mm;top:749.9mm;width:75mm;height:13.8mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">word 단위</span></p></div>
+<div class="tb" data-fit="—" style="left:193mm;top:749.9mm;width:58.67mm;height:13.8mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">—</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="254.66666666666666" y="754.3999999999999" width="0.8" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.5160" style="left:276.33mm;top:749.9mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.5160</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="313.3333333333333" y="754.3999999999999" width="0.8" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.5018" style="left:335mm;top:749.9mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.5018</span></p></div>
+<div class="tb" data-fit="char 단위" style="left:118mm;top:764.2mm;width:75mm;height:13.8mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">char 단위</span></p></div>
+<div class="tb" data-fit="—" style="left:193mm;top:764.2mm;width:58.67mm;height:13.8mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">—</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="254.66666666666666" y="768.6999999999998" width="1.1938666666666664" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.5242" style="left:276.33mm;top:764.2mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.5242</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="313.3333333333333" y="768.6999999999998" width="0.8" height="5.5" rx="0.0" fill="#b9a2ff" stroke="none"/></svg>
+<div class="tb" data-fit="0.5046" style="left:335mm;top:764.2mm;width:32mm;height:13.8mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">0.5046</span></p></div>
+<div class="tb" data-fit="막대는 0.5(무작위)부터" style="left:117mm;top:778.21mm;width:252mm;height:9.5mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:19pt;font-weight:400">막대는 0.5(무작위)부터</span></p></div>
+</div>
+<div class="group" data-name="e confusion matrix">
+<div class="tb" data-fit="lime.b:⑤ b:4-state 혼동행렬 whit" style="left:377mm;top:670.06mm;width:204mm;height:12mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#cdff5f;font-size:27pt;font-weight:750">⑤</span><span style="color:#f2f5f5;font-size:27pt;font-weight:400"> </span><span style="color:#f2f5f5;font-size:27pt;font-weight:750">4-state 혼동행렬</span><span style="color:#f2f5f5;font-size:27pt;font-weight:400"> </span><span style="color:#f2f5f5;font-size:19.0pt;font-weight:400">20% 라벨</span></p></div>
+<div class="tb" data-fit="K+C+" style="left:377mm;top:685.31mm;width:28.5mm;height:21mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">K+C+</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="407" y="685.31" width="20.2" height="20.2" rx="0.0" fill="#aad453" stroke="none"/></svg>
+<div class="tb" data-fit="71.9" style="left:407mm;top:685.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:21pt;font-weight:750">71.9</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="428" y="685.31" width="20.2" height="20.2" rx="0.0" fill="#27212b" stroke="none"/></svg>
+<div class="tb" data-fit="8.0" style="left:428mm;top:685.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">8.0</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="449" y="685.31" width="20.2" height="20.2" rx="0.0" fill="#161922" stroke="none"/></svg>
+<div class="tb" data-fit="2.1" style="left:449mm;top:685.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">2.1</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="470" y="685.31" width="20.2" height="20.2" rx="0.0" fill="#442c3c" stroke="none"/></svg>
+<div class="tb" data-fit="18.0" style="left:470mm;top:685.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">18.0</span></p></div>
+<div class="tb" data-fit="K+C−" style="left:377mm;top:706.31mm;width:28.5mm;height:21mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">K+C−</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="407" y="706.31" width="20.2" height="20.2" rx="0.0" fill="#352634" stroke="none"/></svg>
+<div class="tb" data-fit="13.0" style="left:407mm;top:706.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">13.0</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="428" y="706.31" width="20.2" height="20.2" rx="0.0" fill="#99bf4d" stroke="none"/></svg>
+<div class="tb" data-fit="63.9" style="left:428mm;top:706.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:21pt;font-weight:750">63.9</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="449" y="706.31" width="20.2" height="20.2" rx="0.0" fill="#412b3b" stroke="none"/></svg>
+<div class="tb" data-fit="17.1" style="left:449mm;top:706.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">17.1</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="470" y="706.31" width="20.2" height="20.2" rx="0.0" fill="#211e28" stroke="none"/></svg>
+<div class="tb" data-fit="6.1" style="left:470mm;top:706.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">6.1</span></p></div>
+<div class="tb" data-fit="K−C−" style="left:377mm;top:727.31mm;width:28.5mm;height:21mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">K−C−</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="407" y="727.31" width="20.2" height="20.2" rx="0.0" fill="#221e28" stroke="none"/></svg>
+<div class="tb" data-fit="6.2" style="left:407mm;top:727.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">6.2</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="428" y="727.31" width="20.2" height="20.2" rx="0.0" fill="#593548" stroke="none"/></svg>
+<div class="tb" data-fit="25.3" style="left:428mm;top:727.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">25.3</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="449" y="727.31" width="20.2" height="20.2" rx="0.0" fill="#87a947" stroke="none"/></svg>
+<div class="tb" data-fit="55.6" style="left:449mm;top:727.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:21pt;font-weight:750">55.6</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="470" y="727.31" width="20.2" height="20.2" rx="0.0" fill="#352634" stroke="none"/></svg>
+<div class="tb" data-fit="13.0" style="left:470mm;top:727.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">13.0</span></p></div>
+<div class="tb" data-fit="K−C+" style="left:377mm;top:748.31mm;width:28.5mm;height:21mm;justify-content:center;text-align:right;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">K−C+</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="407" y="748.31" width="20.2" height="20.2" rx="0.0" fill="#5a3649" stroke="#ff7aa9" stroke-width="1.0"/></svg>
+<div class="tb" data-fit="25.7" style="left:407mm;top:748.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:750">25.7</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="428" y="748.31" width="20.2" height="20.2" rx="0.0" fill="#221e29" stroke="none"/></svg>
+<div class="tb" data-fit="6.3" style="left:428mm;top:748.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">6.3</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="449" y="748.31" width="20.2" height="20.2" rx="0.0" fill="#392836" stroke="none"/></svg>
+<div class="tb" data-fit="14.2" style="left:449mm;top:748.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:21pt;font-weight:400">14.2</span></p></div>
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="470" y="748.31" width="20.2" height="20.2" rx="0.0" fill="#83a546" stroke="none"/></svg>
+<div class="tb" data-fit="53.9" style="left:470mm;top:748.31mm;width:20.2mm;height:20.2mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#080b10;font-size:21pt;font-weight:750">53.9</span></p></div>
+<div class="tb" data-fit="K+C+" style="left:405.5mm;top:769.81mm;width:23.2mm;height:8.5mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:19pt;font-weight:400">K+C+</span></p></div>
+<div class="tb" data-fit="K+C−" style="left:426.5mm;top:769.81mm;width:23.2mm;height:8.5mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:19pt;font-weight:400">K+C−</span></p></div>
+<div class="tb" data-fit="K−C−" style="left:447.5mm;top:769.81mm;width:23.2mm;height:8.5mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:19pt;font-weight:400">K−C−</span></p></div>
+<div class="tb" data-fit="K−C+" style="left:468.5mm;top:769.81mm;width:23.2mm;height:8.5mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:19pt;font-weight:400">K−C+</span></p></div>
+<div class="tb" data-fit="행 = 실제 · 열 = 예측 (%)" style="left:407mm;top:778.31mm;width:84mm;height:9mm;justify-content:flex-start;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:18pt;font-weight:400">행 = 실제 · 열 = 예측 (%)</span></p></div>
+<div class="tb" data-fit="cm-takeaway" style="left:500.4mm;top:680.55mm;width:80.6mm;height:100mm;justify-content:center;text-align:left;line-height:1.28;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#ff7aa9;font-size:25.0pt;font-weight:750">K−C+의 25.7%가</span></p><p><span style="color:#ff7aa9;font-size:25.0pt;font-weight:750">K+C+로 오분류</span></p><p><span style="color:#f2f5f5;font-size:6.0pt;font-weight:400"> </span></p><p><span style="color:#f2f5f5;font-size:23pt;font-weight:400">문맥이 맞으면</span></p><p><span style="color:#f2f5f5;font-size:23pt;font-weight:400">기억도 맞다고</span></p><p><span style="color:#f2f5f5;font-size:23pt;font-weight:400">읽는 경향</span></p><p><span style="color:#f2f5f5;font-size:6.0pt;font-weight:400"> </span></p><p><span style="color:#f2f5f5;font-size:23pt;font-weight:400">F1 최저: K−C+ 0.533</span></p></div>
+</div>
+</div>
+<div class="group" data-name="05 conclusion">
+<svg class="shape" viewBox="0 0 594 841" preserveAspectRatio="none"><rect x="8" y="796.5" width="578" height="34.46" rx="3" fill="#080b10" stroke="#cdff5f" stroke-width="0.9"/></svg>
+<div class="tb" data-fit="CONCLUSION" style="left:13mm;top:798.1mm;width:300mm;height:9mm;justify-content:flex-start;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:1pt;"><p><span style="color:#cdff5f;font-size:20pt;font-weight:400">CONCLUSION</span></p></div>
+<div class="tb" data-fit="takeaway" style="left:13mm;top:806.43mm;width:568mm;height:13mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:31pt;font-weight:750">답변 생성 전 한 번의 prefill에서 </span><span style="color:#cdff5f;font-size:31pt;font-weight:750">7–10개 헤드</span><span style="color:#f2f5f5;font-size:31pt;font-weight:750">로 지식과 문맥의 네 상태를 선형 판독할 수 있다.</span></p></div>
+<div class="tb" data-fit="next" style="left:13mm;top:819.84mm;width:568mm;height:10mm;justify-content:center;text-align:left;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#d4dde4;font-size:24pt;font-weight:400">후속</span><span style="color:#f2f5f5;font-size:24pt;font-weight:400"> 탐색에 쓰지 않은 데이터에서 재검증 · 4-state를 조건 신호로 쓰는 가중치 고정 추론 시점 개입</span></p></div>
+</div>
+<div class="group" data-name="06 acknowledgment">
+<div class="tb" data-fit="acknowledgment" style="left:8mm;top:833mm;width:578mm;height:7mm;justify-content:center;text-align:center;line-height:1.25;padding:0.0mm;letter-spacing:0.0pt;"><p><span style="color:#f2f5f5;font-size:16pt;font-weight:400">본 연구는 과학기술정보통신부 및 정보통신기획평가원의 생성AI 선도인재양성사업 연구 결과로 수행되었음(IITP-2026-RS-2026-25546026)</span></p></div>
+</div>
+</main>
+<script>
+// 글꼴이 PDF와 다른 환경에서 줄이 넘치면 해당 텍스트 박스만 글자 크기를 조금씩 줄여 한 줄에 맞춘다.
+function wraps(el){
+  for (const p of el.querySelectorAll('p')) {
+    const r=document.createRange(); r.selectNodeContents(p);
+    const rs=[...r.getClientRects()].filter(q=>q.width>0 && q.height>0);
+    if (!rs.length) continue;
+    const firstBottom=Math.max(...rs.filter(q=>q.top<rs[0].bottom-2).map(q=>q.bottom));
+    if (rs.some(q=>q.top>=firstBottom-2)) return true;
+  }
+  return false;
+}
+function overflows(el){
+  return wraps(el) || el.scrollWidth>el.clientWidth+1 || el.scrollHeight>el.clientHeight*1.12;
+}
+function fit(el){
+  const spans=[...el.querySelectorAll('span')];
+  const base=spans.map(x=>parseFloat(x.style.fontSize));
+  let k=1;
+  while (overflows(el) && k>0.6) {
+    k-=0.02;
+    spans.forEach((x,i)=>{ x.style.fontSize=(base[i]*k).toFixed(2)+'pt'; });
+  }
+  if (k<1) el.dataset.shrunk=k.toFixed(2);
+}
+document.fonts.ready.then(() => {
+  document.querySelectorAll('.tb').forEach(fit);
+  const errors=[...document.querySelectorAll('.tb')].filter(overflows).map(el=>el.dataset.fit);
+  document.body.dataset.layoutErrors=JSON.stringify(errors);
+  document.body.dataset.shrunk=JSON.stringify([...document.querySelectorAll('.tb[data-shrunk]')].map(el=>[el.dataset.fit.slice(0,20),el.dataset.shrunk]));
+});
+</script>
+</body>
+</html>
