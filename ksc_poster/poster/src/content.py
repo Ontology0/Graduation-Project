@@ -24,8 +24,8 @@ LAYOUT = {
     "analogy": (125.5, 160.5),
     "method": (289, 160),
     "setup": (452, 94),
-    "results": (549, 246),
-    "conclusion": (798, 35),
+    "results": (549, 244.5),
+    "conclusion": (796.5, 35),
 }
 
 # math snippets (italic letters with sub/superscripts)
@@ -70,7 +70,7 @@ def header():
                     "Reading Four Knowledge–Context States in Large Language Models with Attention Heads and Limited Labels",
                     size=25, align="c", valign="m", name="title-en")
     authors = text(X0, 54, W, 10.5,
-                   "{b:박세령  ·  손현경  ·  이다영  ·  황의원   |   이화여자대학교}",
+                   "{b:박세령  ·  손현경  ·  이다영  ·  황의원   |   이화여자대학교 컴퓨터공학과}",
                    size=24, align="c", valign="m", name="authors")
     emails = text(X0, 64.5, W, 10.5,
                   "03.ryeong@ewhain.net,  bbberylll@ewhain.net,  ekdudbox@ewhain.net,  uiwon.hwang@ewha.ac.kr",
@@ -185,7 +185,7 @@ def analogy(y, h):
              " → {lime.b:두 정보원의 정오를 각각} 판독",
              size=24, valign="m", name="text"),
     ])
-    return section("01 analogy", y, h, "01", "시험장의 학생: 공부한 기억도, 치팅시트도 틀릴 수 있다", "MOTIVATION", [
+    return section("01 analogy", y, h, "1", "시험장의 학생: 공부한 기억도, 치팅시트도 틀릴 수 있다", "MOTIVATION", [
         ill, group("4-state grid", [*heads, *cells]), why,
     ])
 
@@ -296,7 +296,7 @@ def method(y, h):
              "{muted.s21:K+ 확률 = K+ 두 상태의 확률 합 (C+도 동일)}",
              size=21, lh=1.19),
     ]))
-    return section("02 method", y, h, "02", "답변 생성 전, 어텐션 헤드 표현에서 4-state를 읽는다", "METHOD", [
+    return section("02 method", y, h, "2", "답변 생성 전, 어텐션 헤드 표현에서 4-state를 읽는다", "METHOD", [
         group("pipeline", pipe), group("role-based head selection", cards),
     ])
 
@@ -343,7 +343,7 @@ def setup(y, h):
                                     align="c", valign="m", color="black" if color in ("lime", "cyan") else "white"))
             sx += sw
     split_parts.append(text(x2 + 4.5, cy + oy + 54, c2w - 9, 12, "평가 A는 {lime.b:20% 라벨}로 학습하고, 평가 B는 학습 비율 20%와 80%를 비교", size=23, valign="m"))
-    return section("03 setup", y, h, "03", "데이터와 평가 설정", "SETUP", [data, group("splits", split_parts)])
+    return section("03 setup", y, h, "3", "데이터와 평가 설정", "SETUP", [data, group("splits", split_parts)])
 
 
 # ---------------------------------------------------------------- 04 results
@@ -488,7 +488,7 @@ def results(y, h):
                   "F1 최저: K−C+ 0.533",
                   size=23, lh=1.28, align="l", valign="m", name="cm-takeaway"))
 
-    return section("04 results", y, h, "04", "결과: 적은 헤드·적은 라벨로도 4-state를 읽는다", "RESULTS", [
+    return section("04 results", y, h, "4", "결과: 적은 헤드·적은 라벨로도 4-state를 읽는다", "RESULTS", [
         group("a macro-f1", a), group("row separators", sep), group("c dimensions", c),
         group("d auroc", d), group("e confusion matrix", e),
     ])
@@ -498,13 +498,23 @@ def results(y, h):
 def conclusion(y, h):
     return group("05 conclusion", [
         rect(X0, y, W, h, fill="black", line="lime", lw=0.9, r=3, name="frame"),
-        text(X0 + PAD, y + 2.5, 300, 9, "TAKE-HOME MESSAGE", size=20, color="lime", tracking=1),
+        text(X0 + PAD, y + 2.5, 300, 9, "CONCLUSION", size=20, color="lime", tracking=1),
         text(X0 + PAD, y + 10.5, W - 2 * PAD, 13,
              "답변 생성 전 한 번의 prefill에서 {lime:7–10개 헤드}로 지식과 문맥의 네 상태를 선형 판독할 수 있다.",
              size=31, bold=True, valign="m", name="takeaway"),
         text(X0 + PAD, y + 24, W - 2 * PAD, 10,
              "{muted:후속} 탐색에 쓰지 않은 데이터에서 재검증 · 4-state를 조건 신호로 쓰는 가중치 고정 추론 시점 개입",
              size=24, valign="m", name="next"),
+    ])
+
+
+# ---------------------------------------------------------------- acknowledgment (paper p.1 footnote)
+def acknowledgment():
+    return group("06 acknowledgment", [
+        text(X0, 833, W, 7,
+             "본 연구는 과학기술정보통신부 및 정보통신기획평가원의 생성AI 선도인재양성사업 연구 결과로 수행되었음"
+             "(IITP-2026-RS-2026-25546026)",
+             size=16, align="c", valign="m", name="acknowledgment"),
     ])
 
 
@@ -516,4 +526,5 @@ def build():
         setup(*LAYOUT["setup"]),
         results(*LAYOUT["results"]),
         conclusion(*LAYOUT["conclusion"]),
+        acknowledgment(),
     ]
