@@ -47,3 +47,7 @@ logs/
 
 # Lou reproduction: upstream split cache (seed 42), reproducible
 SOTA/lou/steer_result/**/_runtime_split/
+
+# KSC 2026 4-state paper and its experiment material: kept local, not in the repo
+/ksc_poster/kcs실험 및 4state 관련/
+/ksc_poster/\[KSC 2026\]*4-state*.pdf
